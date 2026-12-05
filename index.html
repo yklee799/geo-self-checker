@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색(GEO) 자가진단 — 챗GPT에 우리 사이트가 나올까?</title>
+<meta name="description" content="주소나 HTML을 넣으면 챗GPT·퍼플렉시티·제미나이 노출 준비도를 100점으로 짚어 드립니다. 가입 없이 3분, 무료.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yklee799.github.io/geo-self-checker/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yklee799.github.io/geo-self-checker/">
+<meta property="og:title" content="AI 검색(GEO) 자가진단 — 챗GPT에 우리 사이트가 나올까?">
+<meta property="og:description" content="주소나 HTML을 넣으면 AI 검색 노출 준비도를 100점으로 짚어 드립니다. 무엇부터 고칠지 3개만 알려 드립니다.">
+<meta property="og:image" content="https://yklee799.github.io/geo-self-checker/preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI 검색(GEO) 자가진단","applicationCategory":"BusinessApplication","operatingSystem":"웹","description":"주소나 HTML을 넣으면 챗GPT·퍼플렉시티·제미나이 노출 준비도를 100점으로 짚어 주는 무료 진단 도구입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"유아이북스","url":"https://uibooks.co.kr"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 진단과 결과는 무료이고, 가입도 결제도 없습니다. 결과를 저장하거나 정밀 진단을 원하실 때만 크몽으로 넘어갑니다."}},{"@type":"Question","name":"주소를 넣었더니 읽을 수 없다고 나옵니다","acceptedAnswer":{"@type":"Answer","text":"대부분의 사이트가 다른 곳에서 자기 HTML을 읽어 가지 못하게 막아 두기 때문입니다(CORS). 사이트 잘못이 아닙니다. 그 페이지에서 Ctrl+U로 페이지 소스를 열고 전체를 복사해 HTML 붙여넣기 탭에 넣으면 똑같이 진단됩니다."}},{"@type":"Question","name":"점수는 어떻게 매기나요?","acceptedAnswer":{"@type":"Answer","text":"공개된 HTML만 보고 17개 항목을 100점으로 계산합니다. 크롤러가 읽는 본문 18점, canonical 10점, 구조화 데이터 28점처럼 AI 검색에 직접 영향을 주는 항목에 점수를 더 줬습니다. 실제 챗GPT에 질문해 보는 실측은 하지 않습니다."}},{"@type":"Question","name":"점수가 낮으면 챗GPT에 안 나오나요?","acceptedAnswer":{"@type":"Answer","text":"점수는 준비도입니다. 낮으면 AI가 읽을 수 없어 나올 확률이 거의 없지만, 높다고 반드시 나오는 것도 아닙니다. 어떤 질문에 답할 내용이 있는지가 마지막 조건이고, 그건 점수로 재지 않습니다."}},{"@type":"Question","name":"네이버 블로그나 스마트스토어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 다만 플랫폼이 구조를 정해 두는 부분(스키마·canonical)은 고칠 수 없어 감점으로 남습니다. 그때는 상품명·소개글·FAQ 문장처럼 직접 쓸 수 있는 영역의 점수를 올리는 쪽이 낫습니다."}},{"@type":"Question","name":"정밀 진단은 무엇을 더 하나요?","acceptedAnswer":{"@type":"Answer","text":"페이지를 하나씩 열어 AI 검색에 실제로 질문을 던지고(질문 10개 × 3곳 × 3회), 답에 나오는 경쟁사와 인용 문장을 확인합니다. 그다음 고칠 순서와 바꿀 문장을 리포트로 정리합니다. 크몽 STANDARD가 149,000원, 5일입니다."}},{"@type":"Question","name":"입력한 내용은 어디로 가나요?","acceptedAnswer":{"@type":"Answer","text":"어디로도 가지 않습니다. 붙여넣은 HTML은 브라우저 안에서만 분석하고 서버로 보내지 않습니다. 주소를 넣은 경우에만 그 사이트에 페이지를 읽으러 갑니다."}}]}</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">AI 검색 자가진단</span>
+    </a>
+    <span class="head-note">무료 · 가입 없음 · 입력한 내용은 브라우저 밖으로 나가지 않습니다</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">GEO · AEO 자가진단</p>
+    <h1>챗GPT에 우리 사이트를 물으면,<br><mark>나올까요?</mark></h1>
+    <p class="lede">주소나 HTML을 넣으면 AI 검색 노출 준비도를 100점으로 짚어 드립니다. 무엇부터 고쳐야 하는지 세 가지로 알려 드리고, 3분이면 끝납니다.</p>
+    <p class="hero-meta">확인하는 것 — 크롤러가 읽는 본문 · 메타 태그 · 구조화 데이터(JSON-LD) · robots·sitemap·llms.txt</p>
+  </section>
+
+  <section class="wrap">
+    <div class="panel" id="input-panel">
+
+      <div class="panel-top">
+        <div class="tabs" role="tablist" aria-label="진단 방식">
+          <button class="tab is-active" role="tab" id="tab-btn-url" aria-controls="tab-url" aria-selected="true" data-mode="url">주소로 진단</button>
+          <button class="tab" role="tab" id="tab-btn-html" aria-controls="tab-html" aria-selected="false" data-mode="html">HTML 붙여넣기</button>
+          <button class="tab" role="tab" id="tab-btn-check" aria-controls="tab-check" aria-selected="false" data-mode="check">1분 체크리스트</button>
+        </div>
+        <label class="field field-inline">
+          <span>업종</span>
+          <select id="industry">
+            <option value="book">출판사 · 도서 판매</option>
+            <option value="product">쇼핑몰 · 스마트스토어</option>
+            <option value="service">서비스 · 학원 · 매장</option>
+            <option value="content">콘텐츠 · 블로그 · 회사 소개</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 1. 주소 모드 -->
+      <div class="tab-panel" id="tab-url" role="tabpanel" aria-labelledby="tab-btn-url">
+        <p class="panel-hint">진단할 페이지 주소를 넣으세요. 브라우저가 그 페이지를 직접 읽어 봅니다.</p>
+        <div class="row">
+          <input type="url" id="url-input" class="input" placeholder="https://example.com/books/123" autocomplete="url" spellcheck="false" aria-label="진단할 페이지 주소">
+          <button class="btn btn-primary" id="url-run">진단하기</button>
+        </div>
+        <p class="micro">사이트가 다른 곳에서의 접근을 막아 두면(대부분 그렇습니다) HTML을 복사해 붙이는 방법을 안내합니다. 그 경우 3분이면 됩니다.</p>
+        <details class="adv">
+          <summary>CORS 프록시 주소 (선택, 직접 운영할 때만)</summary>
+          <p class="micro">비워 두면 외부 프록시를 쓰지 않습니다. 주소를 넣으면 <code>{url}</code> 자리에 진단 대상 주소가 들어갑니다.</p>
+          <input type="url" id="proxy-input" class="input input-sm" placeholder="https://my-proxy.example.com/?url={url}" spellcheck="false" aria-label="CORS 프록시 주소 (선택)">
+        </details>
+      </div>
+
+      <!-- 2. HTML 모드 -->
+      <div class="tab-panel" id="tab-html" role="tabpanel" aria-labelledby="tab-btn-html" hidden>
+        <p class="panel-hint">진단할 페이지에서 <kbd>Ctrl</kbd>+<kbd>U</kbd>(맥은 <kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>)를 눌러 <strong>페이지 소스</strong>를 연 뒤, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사해 붙여넣으세요.</p>
+        <textarea id="html-input" class="input textarea" rows="9" spellcheck="false" aria-label="페이지 소스 HTML" placeholder="<!doctype html> … 여기에 페이지 소스 전체를 붙여넣으세요"></textarea>
+        <div class="row row-between">
+          <div class="samples">
+            <span class="micro">예시로 보기:</span>
+            <button class="link-btn" data-sample="good">잘 된 사이트</button>
+            <button class="link-btn" data-sample="mid">반쯤 된 사이트</button>
+            <button class="link-btn" data-sample="shell">빈 껍데기 사이트</button>
+          </div>
+          <button class="btn btn-primary" id="html-run">진단하기</button>
+        </div>
+        <p class="micro">개발자 도구(F12)의 Elements 탭에서 복사한 코드는 화면이 다 그려진 뒤의 상태라 결과가 실제와 달라집니다. 반드시 <strong>페이지 소스</strong>에서 복사하세요.</p>
+      </div>
+
+      <!-- 3. 체크리스트 모드 -->
+      <div class="tab-panel" id="tab-check" role="tabpanel" aria-labelledby="tab-btn-check" hidden>
+        <p class="panel-hint">소스를 열기 어려우면 열두 가지만 답해 주세요. 모르면 <em>모름</em>을 고르면 됩니다. 모른 항목은 점수에 넣지 않고 따로 표시합니다.</p>
+        <div id="checklist" class="checklist"></div>
+        <div class="row row-end">
+          <button class="btn btn-primary" id="check-run">점수 계산</button>
+        </div>
+      </div>
+
+      <p class="panel-foot" id="panel-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="result-section" hidden>
+    <div id="result"></div>
+  </section>
+
+  <section class="wrap faq-wrap" id="faq">
+    <div class="section-label"><h2>자주 묻는 질문</h2><span>진단 전에 가장 많이 받는 질문</span></div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>무료인가요?</summary>
+        <p>네. 진단과 결과는 무료이고, 가입도 결제도 없습니다. 결과를 저장하거나 정밀 진단을 원하실 때만 크몽으로 넘어갑니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>주소를 넣었더니 읽을 수 없다고 나옵니다</summary>
+        <p>대부분의 사이트가 다른 곳에서 자기 HTML을 읽어 가지 못하게 막아 두기 때문입니다(CORS). 사이트 잘못이 아닙니다. 그 페이지에서 <kbd>Ctrl</kbd>+<kbd>U</kbd>로 페이지 소스를 열고, 전체를 복사해 HTML 붙여넣기 탭에 넣으면 똑같이 진단됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>점수는 어떻게 매기나요?</summary>
+        <p>공개된 HTML만 보고 17개 항목을 100점으로 계산합니다. 크롤러가 읽는 본문 18점, canonical 10점, 구조화 데이터 28점처럼 AI 검색에 직접 영향을 주는 항목에 점수를 더 줬습니다. 실제 챗GPT에 질문해 보는 실측은 하지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>점수가 낮으면 챗GPT에 안 나오나요?</summary>
+        <p>점수는 준비도입니다. 낮으면 AI가 읽을 수 없어 나올 확률이 거의 없지만, 높다고 반드시 나오는 것도 아닙니다. 어떤 질문에 답할 내용이 있는지가 마지막 조건이고, 그건 점수로 재지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>네이버 블로그나 스마트스토어도 되나요?</summary>
+        <p>됩니다. 다만 플랫폼이 구조를 정해 두는 부분(스키마·canonical)은 고칠 수 없어 감점으로 남습니다. 그때는 상품명·소개글·FAQ 문장처럼 직접 쓸 수 있는 영역의 점수를 올리는 쪽이 낫습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>정밀 진단은 무엇을 더 하나요?</summary>
+        <p>페이지를 하나씩 열어 AI 검색에 실제로 질문을 던지고(질문 10개 × 3곳 × 3회), 답에 나오는 경쟁사와 인용 문장을 확인합니다. 그다음 고칠 순서와 바꿀 문장을 리포트로 정리합니다. 크몽 STANDARD가 149,000원, 5일입니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 내용은 어디로 가나요?</summary>
+        <p>어디로도 가지 않습니다. 붙여넣은 HTML은 브라우저 안에서만 분석하고 서버로 보내지 않습니다. 주소를 넣은 경우에만 그 사이트에 페이지를 읽으러 갑니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap cta-wrap" id="cta-section">
+    <div class="cta">
+      <p class="eyebrow">유료 정밀 진단</p>
+      <h2>점수보다 중요한 건,<br>무엇부터 고치느냐입니다</h2>
+      <p class="cta-body">자가진단은 공개된 HTML만 봅니다. 정밀 진단은 페이지를 하나씩 열어 AI 검색에 실제로 질문을 던져 보고(질문 10개 × 3곳 × 3회), 고칠 순서와 바꿀 문장까지 정리해 드립니다.</p>
+      <div class="cta-price">
+        <span class="cta-price-main">STANDARD 149,000원</span>
+        <span class="cta-price-sub">5일 · 리포트 8~10쪽 · 페이지 1개 기준</span>
+      </div>
+      <a class="btn btn-primary btn-wide" id="kmong-cta" href="https://kmong.com/gig/890632" target="_blank" rel="noopener">크몽에서 1:1 정밀 진단 받기</a>
+      <p class="cta-fine">진단 리포트 + 우선순위 Top 3 + 개선 체크리스트. 상담은 크몽 메시지로 답합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-note">이 도구는 입력한 HTML을 브라우저 안에서만 분석합니다. 서버로 보내지 않습니다.</p>
+    <p class="foot-note">점수는 공개된 HTML 구조만 본 값이며, 실제 챗GPT·퍼플렉시티 답변에 나오는지 보장하지 않습니다. 그 확인은 질문을 직접 던져 봐야 합니다.</p>
+    <p class="foot-credit">만든 곳 <a href="https://uibooks.co.kr" target="_blank" rel="noopener">유아이북스</a></p>
+  </div>
+</footer>
+
+<script src="assets/analyzer.js"></script>
+<script src="assets/samples.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

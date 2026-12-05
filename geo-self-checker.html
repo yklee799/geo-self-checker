@@ -1,0 +1,1770 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 검색(GEO) 자가진단 — 챗GPT에 우리 사이트가 나올까?</title>
+<meta name="description" content="주소나 HTML을 넣으면 챗GPT·퍼플렉시티·제미나이 노출 준비도를 100점으로 짚어 드립니다. 가입 없이 3분, 무료.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://yklee799.github.io/geo-self-checker/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yklee799.github.io/geo-self-checker/">
+<meta property="og:title" content="AI 검색(GEO) 자가진단 — 챗GPT에 우리 사이트가 나올까?">
+<meta property="og:description" content="주소나 HTML을 넣으면 AI 검색 노출 준비도를 100점으로 짚어 드립니다. 무엇부터 고칠지 3개만 알려 드립니다.">
+<meta property="og:image" content="https://yklee799.github.io/geo-self-checker/preview.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI 검색(GEO) 자가진단","applicationCategory":"BusinessApplication","operatingSystem":"웹","description":"주소나 HTML을 넣으면 챗GPT·퍼플렉시티·제미나이 노출 준비도를 100점으로 짚어 주는 무료 진단 도구입니다.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"유아이북스","url":"https://uibooks.co.kr"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 진단과 결과는 무료이고, 가입도 결제도 없습니다. 결과를 저장하거나 정밀 진단을 원하실 때만 크몽으로 넘어갑니다."}},{"@type":"Question","name":"주소를 넣었더니 읽을 수 없다고 나옵니다","acceptedAnswer":{"@type":"Answer","text":"대부분의 사이트가 다른 곳에서 자기 HTML을 읽어 가지 못하게 막아 두기 때문입니다(CORS). 사이트 잘못이 아닙니다. 그 페이지에서 Ctrl+U로 페이지 소스를 열고 전체를 복사해 HTML 붙여넣기 탭에 넣으면 똑같이 진단됩니다."}},{"@type":"Question","name":"점수는 어떻게 매기나요?","acceptedAnswer":{"@type":"Answer","text":"공개된 HTML만 보고 17개 항목을 100점으로 계산합니다. 크롤러가 읽는 본문 18점, canonical 10점, 구조화 데이터 28점처럼 AI 검색에 직접 영향을 주는 항목에 점수를 더 줬습니다. 실제 챗GPT에 질문해 보는 실측은 하지 않습니다."}},{"@type":"Question","name":"점수가 낮으면 챗GPT에 안 나오나요?","acceptedAnswer":{"@type":"Answer","text":"점수는 준비도입니다. 낮으면 AI가 읽을 수 없어 나올 확률이 거의 없지만, 높다고 반드시 나오는 것도 아닙니다. 어떤 질문에 답할 내용이 있는지가 마지막 조건이고, 그건 점수로 재지 않습니다."}},{"@type":"Question","name":"네이버 블로그나 스마트스토어도 되나요?","acceptedAnswer":{"@type":"Answer","text":"됩니다. 다만 플랫폼이 구조를 정해 두는 부분(스키마·canonical)은 고칠 수 없어 감점으로 남습니다. 그때는 상품명·소개글·FAQ 문장처럼 직접 쓸 수 있는 영역의 점수를 올리는 쪽이 낫습니다."}},{"@type":"Question","name":"정밀 진단은 무엇을 더 하나요?","acceptedAnswer":{"@type":"Answer","text":"페이지를 하나씩 열어 AI 검색에 실제로 질문을 던지고(질문 10개 × 3곳 × 3회), 답에 나오는 경쟁사와 인용 문장을 확인합니다. 그다음 고칠 순서와 바꿀 문장을 리포트로 정리합니다. 크몽 STANDARD가 149,000원, 5일입니다."}},{"@type":"Question","name":"입력한 내용은 어디로 가나요?","acceptedAnswer":{"@type":"Answer","text":"어디로도 가지 않습니다. 붙여넣은 HTML은 브라우저 안에서만 분석하고 서버로 보내지 않습니다. 주소를 넣은 경우에만 그 사이트에 페이지를 읽으러 갑니다."}}]}</script>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root{
+  --paper:#ffffff;
+  --wash:#f7f7f4;
+  --ink:#141414;
+  --ink-soft:#3b3b3b;
+  --muted:#6f6f6f;
+  --line:#e6e4df;
+  --line-strong:#cfccc5;
+  --mark:#ffe45e;
+  --good:#1f7a4d;
+  --good-bg:#eef7f1;
+  --warn:#9a6200;
+  --warn-bg:#fdf4e5;
+  --bad:#b42318;
+  --bad-bg:#fdeeec;
+  --unknown:#6b6b6b;
+  --unknown-bg:#f1f1ef;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(20,20,20,.04), 0 12px 32px rgba(20,20,20,.05);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#000}
+code,kbd{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:.86em}
+kbd{background:var(--wash);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px}
+mark{background:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%);padding:0 2px}
+
+/* ---------- head ---------- */
+.site-head{border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.2) blur(6px)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.brand-mark{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:13px;font-weight:800}
+.head-note{font-size:12.5px;color:var(--muted);text-align:right}
+.brand-text{white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 22px 34px;max-width:880px}
+.eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{margin:0 0 18px;font-size:clamp(30px,5.4vw,46px);line-height:1.24;letter-spacing:-.035em;font-weight:800}
+.lede{margin:0 0 14px;font-size:18px;line-height:1.7;color:var(--ink-soft);max-width:640px}
+.hero-meta{margin:0;font-size:13px;color:var(--muted);letter-spacing:-.01em}
+
+/* ---------- panel ---------- */
+.panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);box-shadow:var(--shadow);overflow:hidden}
+.panel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--wash);flex-wrap:wrap}
+.tabs{display:flex;gap:2px;margin:0 -4px}
+.tab{appearance:none;border:0;background:none;padding:16px 12px 14px;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:-.01em}
+.tab:hover{color:var(--ink)}
+.tab.is-active{color:var(--ink);border-bottom-color:var(--ink)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:4px}
+.field-inline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.field-inline select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.tab-panel{padding:22px 20px 20px}
+.tab-panel[hidden]{display:none}
+.panel-hint{margin:0 0 14px;font-size:14.5px;color:var(--ink-soft)}
+.panel-hint em{font-style:normal;font-weight:700}
+.row{display:flex;gap:10px;align-items:center}
+.row-between{justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.row-end{justify-content:flex-end;margin-top:16px}
+.input{flex:1;min-width:0;font:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,20,20,.07)}
+.input-sm{font-size:13.5px;padding:9px 11px}
+.textarea{width:100%;min-height:170px;resize:vertical;font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;line-height:1.6;white-space:pre;overflow-wrap:normal}
+.btn{appearance:none;border:1px solid var(--ink);border-radius:10px;padding:13px 20px;font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;background:var(--ink);color:#fff;white-space:nowrap;transition:transform .06s ease, opacity .12s ease}
+.btn:hover{opacity:.88}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:progress}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong);font-weight:600}
+.btn-sm{padding:8px 12px;font-size:13px;border-radius:8px}
+.btn-wide{display:block;width:100%;text-align:center;padding:16px 20px;font-size:16px;text-decoration:none}
+.micro{margin:12px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+.samples{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.samples .micro{margin:0}
+.link-btn{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:12.5px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.adv{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.adv summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.adv .input{margin-top:10px;width:100%}
+.panel-foot{margin:0;padding:0 20px 16px;font-size:13px;color:var(--muted);min-height:0}
+.panel-foot:empty{display:none}
+.panel-foot.is-busy{color:var(--ink)}
+.panel-foot.is-error{color:var(--bad)}
+
+/* ---------- 안내 블록 ---------- */
+.notice{margin:0 0 18px;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:10px;background:var(--wash);font-size:14.5px;line-height:1.7}
+.notice h3{margin:0 0 8px;font-size:15px}
+.notice ol{margin:8px 0 0;padding-left:20px}
+.notice li{margin:5px 0}
+.notice .btn{margin-top:12px}
+
+/* ---------- 체크리스트 ---------- */
+.checklist{display:grid;gap:2px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.check-row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:13px 14px;background:#fff;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:0}
+.check-row:nth-child(even){background:#fcfcfb}
+.check-q{margin:0;font-size:14px;line-height:1.55}
+.check-q .num{display:inline-block;min-width:20px;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:700;font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;overflow:hidden;background:#fff;flex:none}
+.seg button{appearance:none;border:0;background:none;font:inherit;font-size:12.5px;padding:6px 11px;cursor:pointer;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button[aria-pressed="true"][data-v="unknown"]{background:var(--unknown)}
+.seg button[aria-pressed="true"][data-v="no"]{background:var(--bad)}
+.seg button[aria-pressed="true"][data-v="yes"]{background:var(--good)}
+.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+
+/* ---------- 결과 ---------- */
+#result-section{padding-top:34px;scroll-margin-top:76px}
+#input-panel{scroll-margin-top:76px}
+.result{border-top:1px solid var(--line);padding-top:34px}
+.score-card{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.gauge{position:relative;width:158px;height:158px;flex:none}
+.gauge svg{display:block;width:100%;height:100%;transform:rotate(-90deg)}
+.gauge .track{fill:none;stroke:#eeece7;stroke-width:9}
+.gauge .value{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .9s cubic-bezier(.2,.7,.2,1), stroke .3s}
+.gauge-num{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1}
+.gauge-num strong{font-size:44px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.gauge-num span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.score-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.grade-badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 10px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em}
+.score-title{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0}
+.score-verdict{margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--ink-soft);max-width:560px}
+.score-meta{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+.score-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.section-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 0 14px}
+.section-label h2{margin:0;font-size:19px;letter-spacing:-.02em}
+.section-label span{font-size:12.5px;color:var(--muted)}
+
+.bars{display:grid;gap:12px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 62px;gap:12px;align-items:center;font-size:13.5px}
+.bar-row .bar{height:7px;border-radius:99px;background:#efede8;overflow:hidden}
+.bar-row .bar i{display:block;height:100%;background:var(--ink);border-radius:99px;transition:width .7s ease}
+.bar-row .num{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:12.5px}
+
+.top3{display:grid;gap:12px}
+.fix-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;position:relative}
+.fix-card .rank{position:absolute;top:-9px;left:16px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;border-radius:5px;padding:2px 7px}
+.fix-card h3{margin:6px 0 6px;font-size:16px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fix-card p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-soft)}
+.fix-card .loss{font-size:12px;font-weight:700;color:var(--bad);background:var(--bad-bg);border-radius:999px;padding:2px 8px}
+.fix-card .loss.is-unknown{color:var(--unknown);background:var(--unknown-bg)}
+.fix-card .tag-critical{font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--bad);border-radius:999px;padding:2px 8px}
+
+.items{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item{border-bottom:1px solid var(--line);background:#fff}
+.item:last-child{border-bottom:0}
+.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 16px}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:#fcfcfb}
+.item[open] summary{background:var(--wash)}
+.status{font-size:11px;font-weight:800;letter-spacing:.03em;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.status.pass{color:var(--good);background:var(--good-bg)}
+.status.warn{color:var(--warn);background:var(--warn-bg)}
+.status.fail{color:var(--bad);background:var(--bad-bg)}
+.status.unknown{color:var(--unknown);background:var(--unknown-bg)}
+.item-title{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.item-score{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.item-body{padding:2px 16px 16px;font-size:14px;line-height:1.72;color:var(--ink-soft)}
+.item-body .detail{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.item-body .why{margin:0 0 10px}
+.item-body .fix{margin:0 0 10px}
+.item-body .label{font-weight:700;color:var(--ink);font-size:13px;display:block;margin-bottom:2px}
+.code-block{position:relative;margin:8px 0 0;border:1px solid var(--line);border-radius:9px;background:#fbfaf8;overflow:hidden}
+.code-block pre{margin:0;padding:13px 14px;overflow:auto;font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;line-height:1.6;color:#2c2c2c;max-height:260px}
+.code-block .copy{position:absolute;top:6px;right:6px;appearance:none;border:1px solid var(--line-strong);background:#fff;border-radius:6px;font:inherit;font-size:11.5px;padding:3px 8px;cursor:pointer;color:var(--muted)}
+.code-block .copy:hover{color:var(--ink)}
+
+.unknown-box{margin-top:18px;border:1px dashed var(--line-strong);border-radius:12px;padding:16px 18px;background:#fcfcfb}
+.unknown-box h3{margin:0 0 4px;font-size:15px}
+.unknown-box p{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
+.quick-checks{display:grid;gap:10px}
+.quick-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px}
+
+/* ---------- FAQ ---------- */
+.faq-wrap{padding-top:48px}
+.faq{border-top:1px solid var(--line)}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item summary{cursor:pointer;list-style:none;padding:16px 2px;font-size:15.5px;font-weight:700;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-weight:400;color:var(--muted);font-size:18px;line-height:1}
+.faq-item[open] summary::after{content:'–'}
+.faq-item p{margin:0 0 18px;font-size:14.5px;line-height:1.75;color:var(--ink-soft);max-width:720px}
+
+/* ---------- CTA ---------- */
+.cta-wrap{padding-top:56px;padding-bottom:20px}
+.cta{border:1px solid var(--ink);border-radius:var(--radius);padding:34px 30px;background:var(--wash);position:relative}
+.cta .eyebrow{margin-bottom:10px}
+.cta h2{margin:0 0 12px;font-size:clamp(23px,3.6vw,30px);line-height:1.32;letter-spacing:-.03em}
+.cta-body{margin:0 0 20px;font-size:15px;line-height:1.75;color:var(--ink-soft);max-width:620px}
+.cta-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line-strong)}
+.cta-price-main{font-size:20px;font-weight:800;letter-spacing:-.02em}
+.cta-price-sub{font-size:13px;color:var(--muted)}
+.cta .btn-wide{max-width:420px}
+.cta-fine{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- foot ---------- */
+.site-foot{border-top:1px solid var(--line);margin-top:56px;padding:26px 0 44px;background:var(--wash)}
+.foot-note{margin:0 0 6px;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:660px}
+.foot-credit{margin:14px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* ---------- print ---------- */
+@media print{
+  .site-head,.site-foot,.panel,#input-panel,.score-actions,.code-block .copy,.cta .btn{display:none !important}
+  body{font-size:11.5pt}
+  .hero{padding-top:0}
+  .result{border-top:0;padding-top:0}
+  .item{break-inside:avoid}
+  .item-body{display:block !important}
+  .item summary{background:none !important}
+  .code-block pre{max-height:none;white-space:pre-wrap;word-break:break-all;font-size:9.5pt}
+  .unknown-box{break-inside:avoid}
+  a{text-decoration:none}
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:42px 16px 26px}
+  .brand-text{font-size:14px}
+  .head-note{display:none}
+  .panel-top{padding:0 14px}
+  .tab{padding:14px 9px 12px;font-size:13.5px}
+  .tabs{gap:0}
+  .tab-panel{padding:18px 14px 16px}
+  .row{flex-wrap:wrap}
+  .row .btn{width:100%}
+  .score-card{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px}
+  .score-verdict{text-align:center}
+  .score-head{justify-content:center}
+  .score-actions{justify-content:center}
+  .bar-row{grid-template-columns:84px 1fr 52px;font-size:13px}
+  .item summary{grid-template-columns:auto 1fr auto;padding:12px 13px}
+  .check-row{grid-template-columns:1fr;gap:8px}
+  .seg{align-self:flex-start}
+  .cta{padding:26px 18px}
+  .cta .btn-wide{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-text">AI 검색 자가진단</span>
+    </a>
+    <span class="head-note">무료 · 가입 없음 · 입력한 내용은 브라우저 밖으로 나가지 않습니다</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <p class="eyebrow">GEO · AEO 자가진단</p>
+    <h1>챗GPT에 우리 사이트를 물으면,<br><mark>나올까요?</mark></h1>
+    <p class="lede">주소나 HTML을 넣으면 AI 검색 노출 준비도를 100점으로 짚어 드립니다. 무엇부터 고쳐야 하는지 세 가지로 알려 드리고, 3분이면 끝납니다.</p>
+    <p class="hero-meta">확인하는 것 — 크롤러가 읽는 본문 · 메타 태그 · 구조화 데이터(JSON-LD) · robots·sitemap·llms.txt</p>
+  </section>
+
+  <section class="wrap">
+    <div class="panel" id="input-panel">
+
+      <div class="panel-top">
+        <div class="tabs" role="tablist" aria-label="진단 방식">
+          <button class="tab is-active" role="tab" id="tab-btn-url" aria-controls="tab-url" aria-selected="true" data-mode="url">주소로 진단</button>
+          <button class="tab" role="tab" id="tab-btn-html" aria-controls="tab-html" aria-selected="false" data-mode="html">HTML 붙여넣기</button>
+          <button class="tab" role="tab" id="tab-btn-check" aria-controls="tab-check" aria-selected="false" data-mode="check">1분 체크리스트</button>
+        </div>
+        <label class="field field-inline">
+          <span>업종</span>
+          <select id="industry">
+            <option value="book">출판사 · 도서 판매</option>
+            <option value="product">쇼핑몰 · 스마트스토어</option>
+            <option value="service">서비스 · 학원 · 매장</option>
+            <option value="content">콘텐츠 · 블로그 · 회사 소개</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- 1. 주소 모드 -->
+      <div class="tab-panel" id="tab-url" role="tabpanel" aria-labelledby="tab-btn-url">
+        <p class="panel-hint">진단할 페이지 주소를 넣으세요. 브라우저가 그 페이지를 직접 읽어 봅니다.</p>
+        <div class="row">
+          <input type="url" id="url-input" class="input" placeholder="https://example.com/books/123" autocomplete="url" spellcheck="false" aria-label="진단할 페이지 주소">
+          <button class="btn btn-primary" id="url-run">진단하기</button>
+        </div>
+        <p class="micro">사이트가 다른 곳에서의 접근을 막아 두면(대부분 그렇습니다) HTML을 복사해 붙이는 방법을 안내합니다. 그 경우 3분이면 됩니다.</p>
+        <details class="adv">
+          <summary>CORS 프록시 주소 (선택, 직접 운영할 때만)</summary>
+          <p class="micro">비워 두면 외부 프록시를 쓰지 않습니다. 주소를 넣으면 <code>{url}</code> 자리에 진단 대상 주소가 들어갑니다.</p>
+          <input type="url" id="proxy-input" class="input input-sm" placeholder="https://my-proxy.example.com/?url={url}" spellcheck="false" aria-label="CORS 프록시 주소 (선택)">
+        </details>
+      </div>
+
+      <!-- 2. HTML 모드 -->
+      <div class="tab-panel" id="tab-html" role="tabpanel" aria-labelledby="tab-btn-html" hidden>
+        <p class="panel-hint">진단할 페이지에서 <kbd>Ctrl</kbd>+<kbd>U</kbd>(맥은 <kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>)를 눌러 <strong>페이지 소스</strong>를 연 뒤, <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>Ctrl</kbd>+<kbd>C</kbd>로 복사해 붙여넣으세요.</p>
+        <textarea id="html-input" class="input textarea" rows="9" spellcheck="false" aria-label="페이지 소스 HTML" placeholder="<!doctype html> … 여기에 페이지 소스 전체를 붙여넣으세요"></textarea>
+        <div class="row row-between">
+          <div class="samples">
+            <span class="micro">예시로 보기:</span>
+            <button class="link-btn" data-sample="good">잘 된 사이트</button>
+            <button class="link-btn" data-sample="mid">반쯤 된 사이트</button>
+            <button class="link-btn" data-sample="shell">빈 껍데기 사이트</button>
+          </div>
+          <button class="btn btn-primary" id="html-run">진단하기</button>
+        </div>
+        <p class="micro">개발자 도구(F12)의 Elements 탭에서 복사한 코드는 화면이 다 그려진 뒤의 상태라 결과가 실제와 달라집니다. 반드시 <strong>페이지 소스</strong>에서 복사하세요.</p>
+      </div>
+
+      <!-- 3. 체크리스트 모드 -->
+      <div class="tab-panel" id="tab-check" role="tabpanel" aria-labelledby="tab-btn-check" hidden>
+        <p class="panel-hint">소스를 열기 어려우면 열두 가지만 답해 주세요. 모르면 <em>모름</em>을 고르면 됩니다. 모른 항목은 점수에 넣지 않고 따로 표시합니다.</p>
+        <div id="checklist" class="checklist"></div>
+        <div class="row row-end">
+          <button class="btn btn-primary" id="check-run">점수 계산</button>
+        </div>
+      </div>
+
+      <p class="panel-foot" id="panel-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="result-section" hidden>
+    <div id="result"></div>
+  </section>
+
+  <section class="wrap faq-wrap" id="faq">
+    <div class="section-label"><h2>자주 묻는 질문</h2><span>진단 전에 가장 많이 받는 질문</span></div>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>무료인가요?</summary>
+        <p>네. 진단과 결과는 무료이고, 가입도 결제도 없습니다. 결과를 저장하거나 정밀 진단을 원하실 때만 크몽으로 넘어갑니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>주소를 넣었더니 읽을 수 없다고 나옵니다</summary>
+        <p>대부분의 사이트가 다른 곳에서 자기 HTML을 읽어 가지 못하게 막아 두기 때문입니다(CORS). 사이트 잘못이 아닙니다. 그 페이지에서 <kbd>Ctrl</kbd>+<kbd>U</kbd>로 페이지 소스를 열고, 전체를 복사해 HTML 붙여넣기 탭에 넣으면 똑같이 진단됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>점수는 어떻게 매기나요?</summary>
+        <p>공개된 HTML만 보고 17개 항목을 100점으로 계산합니다. 크롤러가 읽는 본문 18점, canonical 10점, 구조화 데이터 28점처럼 AI 검색에 직접 영향을 주는 항목에 점수를 더 줬습니다. 실제 챗GPT에 질문해 보는 실측은 하지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>점수가 낮으면 챗GPT에 안 나오나요?</summary>
+        <p>점수는 준비도입니다. 낮으면 AI가 읽을 수 없어 나올 확률이 거의 없지만, 높다고 반드시 나오는 것도 아닙니다. 어떤 질문에 답할 내용이 있는지가 마지막 조건이고, 그건 점수로 재지 않습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>네이버 블로그나 스마트스토어도 되나요?</summary>
+        <p>됩니다. 다만 플랫폼이 구조를 정해 두는 부분(스키마·canonical)은 고칠 수 없어 감점으로 남습니다. 그때는 상품명·소개글·FAQ 문장처럼 직접 쓸 수 있는 영역의 점수를 올리는 쪽이 낫습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>정밀 진단은 무엇을 더 하나요?</summary>
+        <p>페이지를 하나씩 열어 AI 검색에 실제로 질문을 던지고(질문 10개 × 3곳 × 3회), 답에 나오는 경쟁사와 인용 문장을 확인합니다. 그다음 고칠 순서와 바꿀 문장을 리포트로 정리합니다. 크몽 STANDARD가 149,000원, 5일입니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>입력한 내용은 어디로 가나요?</summary>
+        <p>어디로도 가지 않습니다. 붙여넣은 HTML은 브라우저 안에서만 분석하고 서버로 보내지 않습니다. 주소를 넣은 경우에만 그 사이트에 페이지를 읽으러 갑니다.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap cta-wrap" id="cta-section">
+    <div class="cta">
+      <p class="eyebrow">유료 정밀 진단</p>
+      <h2>점수보다 중요한 건,<br>무엇부터 고치느냐입니다</h2>
+      <p class="cta-body">자가진단은 공개된 HTML만 봅니다. 정밀 진단은 페이지를 하나씩 열어 AI 검색에 실제로 질문을 던져 보고(질문 10개 × 3곳 × 3회), 고칠 순서와 바꿀 문장까지 정리해 드립니다.</p>
+      <div class="cta-price">
+        <span class="cta-price-main">STANDARD 149,000원</span>
+        <span class="cta-price-sub">5일 · 리포트 8~10쪽 · 페이지 1개 기준</span>
+      </div>
+      <a class="btn btn-primary btn-wide" id="kmong-cta" href="https://kmong.com/gig/890632" target="_blank" rel="noopener">크몽에서 1:1 정밀 진단 받기</a>
+      <p class="cta-fine">진단 리포트 + 우선순위 Top 3 + 개선 체크리스트. 상담은 크몽 메시지로 답합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-note">이 도구는 입력한 HTML을 브라우저 안에서만 분석합니다. 서버로 보내지 않습니다.</p>
+    <p class="foot-note">점수는 공개된 HTML 구조만 본 값이며, 실제 챗GPT·퍼플렉시티 답변에 나오는지 보장하지 않습니다. 그 확인은 질문을 직접 던져 봐야 합니다.</p>
+    <p class="foot-credit">만든 곳 <a href="https://uibooks.co.kr" target="_blank" rel="noopener">유아이북스</a></p>
+  </div>
+</footer>
+
+<script>
+/*!
+ * geo-analyzer.js — AI 검색(GEO) 자가진단 엔진
+ * ------------------------------------------------------------------
+ * 외부 의존성 없음. 브라우저(window.GeoAnalyzer)와 Node(module.exports)
+ * 양쪽에서 같은 코드로 돌아갑니다. 입력한 HTML은 이 파일 밖으로 나가지 않습니다.
+ *
+ *   GeoAnalyzer.analyzeHtml({ html, pageUrl, industry, crawlFiles })
+ *   GeoAnalyzer.analyzeChecklist({ answers, industry, pageUrl })
+ *   GeoAnalyzer.INDUSTRIES · RUBRIC · CHECKLIST · gradeOf(score)
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GeoAnalyzer = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  /* ---------------------------------------------------------------
+   * 1. 업종 정의 — 업종마다 기대하는 핵심 스키마가 다릅니다.
+   * ------------------------------------------------------------- */
+  var INDUSTRIES = {
+    book: {
+      label: '출판사 · 도서 판매',
+      coreLabel: 'Book',
+      coreTypes: ['book', 'bookseries', 'chapter', 'publicationissue'],
+      coreExample: 'Book',
+      coreFix: '책 상세마다 Book 스키마를 넣고 isbn·author·datePublished·offers(가격)를 채우세요. 가격이 화면에 있는데 스키마에 없으면 AI는 "얼마예요"에 답할 근거를 스스로 버린 셈입니다.'
+    },
+    product: {
+      label: '쇼핑몰 · 스마트스토어',
+      coreLabel: 'Product',
+      coreTypes: ['product', 'productgroup', 'offer', 'itemlist'],
+      coreExample: 'Product',
+      coreFix: '상품 상세마다 Product 스키마를 넣고 image·description·brand·offers(price, availability)를 채우세요. 가격과 재고가 스키마에 있어야 AI가 "얼마인가요"에 답합니다.'
+    },
+    service: {
+      label: '서비스 · 학원 · 매장',
+      coreLabel: 'Service / LocalBusiness',
+      coreTypes: ['service', 'localbusiness', 'restaurant', 'store', 'educationalorganization', 'course', 'professionalservice', 'medicalbusiness'],
+      coreExample: 'Service',
+      coreFix: '서비스 페이지마다 Service 스키마를, 매장·학원은 LocalBusiness(주소·전화·영업시간)를 넣으세요. 지역 질문("○○ 근처 학원")의 답 근거가 됩니다.'
+    },
+    content: {
+      label: '콘텐츠 · 블로그 · 회사 소개',
+      coreLabel: 'Article / BlogPosting / WebApplication',
+      coreTypes: ['article', 'blogposting', 'newsarticle', 'techarticle', 'report', 'howto', 'webapplication', 'softwareapplication'],
+      coreExample: 'Article 또는 WebApplication',
+      coreFix: '글마다 Article 또는 BlogPosting 스키마를 넣고 headline·datePublished·dateModified·author를 채우세요. 도구·서비스 화면이면 WebApplication이 맞습니다. AI는 최신 글과 작성자를 근거로 인용합니다.'
+    }
+  };
+
+  /* ---------------------------------------------------------------
+   * 2. 채점표 — 합계 100점
+   * ------------------------------------------------------------- */
+  var RUBRIC = [
+    { id: 'body-text',   cat: 'content', weight: 18, critical: true,  title: '크롤러가 읽는 본문' },
+    { id: 'title',       cat: 'content', weight: 5,  critical: false, title: '페이지 제목(title)' },
+    { id: 'h1',          cat: 'content', weight: 3,  critical: false, title: 'h1 제목' },
+    { id: 'indexing',    cat: 'content', weight: 4,  critical: true,  title: '검색엔진 색인 허용' },
+    { id: 'canonical',   cat: 'meta',    weight: 10, critical: true,  title: 'canonical 자기 주소' },
+    { id: 'meta-desc',   cat: 'meta',    weight: 8,  critical: false, title: '메타 설명' },
+    { id: 'og-title',    cat: 'meta',    weight: 5,  critical: false, title: 'og:title' },
+    { id: 'og-desc',     cat: 'meta',    weight: 5,  critical: false, title: 'og:description' },
+    { id: 'og-image',    cat: 'meta',    weight: 4,  critical: false, title: 'og:image' },
+    { id: 'json-ld',     cat: 'schema',  weight: 6,  critical: false, title: 'JSON-LD 구조화 데이터' },
+    { id: 'schema-org',  cat: 'schema',  weight: 6,  critical: false, title: 'Organization 스키마' },
+    { id: 'schema-faq',  cat: 'schema',  weight: 6,  critical: false, title: 'FAQPage 스키마' },
+    { id: 'schema-core', cat: 'schema',  weight: 6,  critical: false, title: '업종 핵심 스키마' },
+    { id: 'schema-bc',   cat: 'schema',  weight: 4,  critical: false, title: 'BreadcrumbList 스키마' },
+    { id: 'robots',      cat: 'files',   weight: 4,  critical: false, title: 'robots.txt' },
+    { id: 'sitemap',     cat: 'files',   weight: 3,  critical: false, title: 'sitemap.xml' },
+    { id: 'llms',        cat: 'files',   weight: 3,  critical: false, title: 'llms.txt' }
+  ];
+
+  var CATEGORIES = [
+    { id: 'content', label: '본문·색인' },
+    { id: 'meta',    label: '메타·공유' },
+    { id: 'schema',  label: '구조화 데이터' },
+    { id: 'files',   label: '크롤링 안내' }
+  ];
+
+  // 체크리스트(1분 모드) — 12문항, 문항 하나가 여러 항목을 대표합니다.
+  var CHECKLIST = [
+    { id: 'q1',  items: ['body-text'],                 weight: 18, q: '페이지 소스 보기(Ctrl+U)를 했을 때, 본문 글자가 2,000자 이상 보이나요?' },
+    { id: 'q2',  items: ['title', 'h1'],               weight: 8,  q: '탭 제목(title)이 페이지마다 다르고, h1이 하나씩 있나요?' },
+    { id: 'q3',  items: ['indexing'],                  weight: 4,  q: '소스에 noindex(검색 제외) 설정이 없나요?' },
+    { id: 'q4',  items: ['canonical'],                 weight: 10, q: 'canonical 태그가 그 페이지의 주소를 가리키나요?' },
+    { id: 'q5',  items: ['meta-desc'],                 weight: 8,  q: 'meta description이 50~160자로 페이지마다 다르게 들어 있나요?' },
+    { id: 'q6',  items: ['og-title', 'og-desc'],       weight: 10, q: 'og:title과 og:description이 들어 있나요?' },
+    { id: 'q7',  items: ['og-image'],                  weight: 4,  q: 'og:image가 https로 시작하는 절대 주소인가요?' },
+    { id: 'q8',  items: ['json-ld'],                   weight: 6,  q: '소스에 application/ld+json 스크립트가 있나요?' },
+    { id: 'q9',  items: ['schema-org'],                weight: 6,  q: 'Organization(회사·상호) 스키마가 있나요?' },
+    { id: 'q10', items: ['schema-faq'],                weight: 6,  q: 'FAQPage 스키마가 있나요?' },
+    { id: 'q11', items: ['schema-core', 'schema-bc'],  weight: 10, q: '업종 핵심 스키마(Book·Product·Service)와 BreadcrumbList가 있나요?' },
+    { id: 'q12', items: ['robots', 'sitemap', 'llms'], weight: 10, q: 'robots.txt · sitemap.xml · llms.txt를 갖추고 있나요?' }
+  ];
+
+  /* ---------------------------------------------------------------
+   * 3. HTML 파싱 도구 (정규식 기반 — 브라우저·Node 동일 동작)
+   * ------------------------------------------------------------- */
+  var ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', hellip: '…', mdash: '—', ndash: '–', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”' };
+
+  function decodeEntities(s) {
+    if (!s) return '';
+    return String(s)
+      .replace(/&#(\d+);/g, function (_, n) { return safeChar(parseInt(n, 10)); })
+      .replace(/&#x([0-9a-f]+);/gi, function (_, n) { return safeChar(parseInt(n, 16)); })
+      .replace(/&([a-z]+);/gi, function (m, name) {
+        var key = name.toLowerCase();
+        return Object.prototype.hasOwnProperty.call(ENTITIES, key) ? ENTITIES[key] : m;
+      });
+  }
+
+  function safeChar(code) {
+    try { return String.fromCodePoint(code); } catch (e) { return ' '; }
+  }
+
+  function parseAttrs(tag) {
+    var attrs = {};
+    var body = String(tag).replace(/^<\s*\/?\s*[a-zA-Z0-9:_-]+/, '').replace(/\/?>$/, '');
+    var re = /([^\s"'<>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g;
+    var m;
+    while ((m = re.exec(body))) {
+      var name = m[1].toLowerCase();
+      if (name === '/') continue;
+      var val = m[2] !== undefined ? m[2] : m[3] !== undefined ? m[3] : m[4] !== undefined ? m[4] : '';
+      if (!Object.prototype.hasOwnProperty.call(attrs, name)) attrs[name] = decodeEntities(val).trim();
+    }
+    return attrs;
+  }
+
+  function collectMeta(html) {
+    var out = { names: {}, props: {}, httpEquiv: {} };
+    var re = /<meta\b[^>]*>/gi, m;
+    while ((m = re.exec(html))) {
+      var a = parseAttrs(m[0]);
+      var key = (a.name || a.property || a.itemprop || '').toLowerCase().trim();
+      if (!key) continue;
+      var content = a.content !== undefined ? a.content : '';
+      if (a.property) { if (!(key in out.props)) out.props[key] = content; }
+      else { if (!(key in out.names)) out.names[key] = content; }
+      if (a['http-equiv'] && !(a['http-equiv'] in out.httpEquiv)) out.httpEquiv[a['http-equiv'].toLowerCase()] = content;
+    }
+    return out;
+  }
+
+  function getTitle(html) {
+    var m = String(html).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    return m ? decodeEntities(m[1]).replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function getCanonical(html) {
+    var re = /<link\b[^>]*>/gi, m;
+    while ((m = re.exec(html))) {
+      var a = parseAttrs(m[0]);
+      var rel = (a.rel || '').toLowerCase();
+      if (rel.split(/\s+/).indexOf('canonical') !== -1) return a.href || '';
+    }
+    return null; // 태그 자체가 없음
+  }
+
+  function countTag(html, tag) {
+    var m = String(html).match(new RegExp('<' + tag + '\\b', 'gi'));
+    return m ? m.length : 0;
+  }
+
+  function visibleText(html) {
+    var body = String(html);
+    var bm = body.match(/<body[^>]*>([\s\S]*)<\/body>/i);
+    if (bm) body = bm[1];
+    body = body
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, ' ')
+      .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, ' ')
+      .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi, ' ');
+    // block 요소는 띄어쓰기로 끊어 단어가 붙지 않게 합니다.
+    body = body.replace(/<\/?(p|div|li|h[1-6]|tr|td|th|section|article|header|footer|nav|br|option|label)\b[^>]*>/gi, ' ');
+    body = body.replace(/<[^>]+>/g, ' ');
+    return decodeEntities(body).replace(/[\s\u200b\u00a0]+/g, ' ').trim();
+  }
+
+  function collectJsonLd(html) {
+    var types = [], blocks = 0, errors = [], nodes = 0;
+    var re = /<script\b[^>]*type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi, m;
+    while ((m = re.exec(html))) {
+      blocks += 1;
+      var raw = String(m[1]).replace(/^\s*<!\[CDATA\[/, '').replace(/\]\]>\s*$/, '').replace(/^\s*<!--|-->\s*$/g, '').trim();
+      if (!raw) { errors.push('빈 스크립트'); continue; }
+      try {
+        walkJson(JSON.parse(raw));
+      } catch (e) {
+        errors.push(String((e && e.message) || e).slice(0, 90));
+      }
+    }
+    function walkJson(node) {
+      if (!node) return;
+      if (Array.isArray(node)) { node.forEach(walkJson); return; }
+      if (typeof node !== 'object') return;
+      nodes += 1;
+      var t = node['@type'];
+      if (t) {
+        (Array.isArray(t) ? t : [t]).forEach(function (v) {
+          if (typeof v === 'string' && types.indexOf(v.toLowerCase()) === -1) types.push(v.toLowerCase());
+        });
+      }
+      if (node['@graph']) walkJson(node['@graph']);
+      if (node.mainEntity) walkJson(node.mainEntity);
+    }
+    return { blocks: blocks, types: types, errors: errors, nodes: nodes };
+  }
+
+  function hasAnyType(types, list) {
+    for (var i = 0; i < types.length; i += 1) {
+      if (list.indexOf(types[i]) !== -1) return true;
+    }
+    return false;
+  }
+
+  function cleanUrl(u) {
+    return String(u || '').trim().replace(/\s+/g, '');
+  }
+
+  function normalizeForCompare(u, base) {
+    try {
+      var url = new URL(u, base || undefined);
+      var path = url.pathname.replace(/\/+$/, '') || '/';
+      return (url.hostname.replace(/^www\./, '') + path + (url.search || '')).toLowerCase();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function escapeForSnippet(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+  void escapeForSnippet;
+
+  /* ---------------------------------------------------------------
+   * 4. 항목별 문구 · 고치는 법
+   * ------------------------------------------------------------- */
+  function buildItems(ctx) {
+    var it = ctx.industry;
+    var pageUrl = ctx.pageUrl;
+    var siteUrl = ctx.siteUrl || 'https://내주소';
+    var T = {
+      'body-text': {
+        q: '페이지 소스 보기(Ctrl+U)에서 본문 글자가 2,000자 이상 보이나요?',
+        why: '챗GPT·퍼플렉시티·네이버는 자바스크립트를 실행하지 않거나 아주 늦게 실행합니다. 서버가 보낸 HTML에 본문이 없으면, 화면에 아무리 잘 보여도 검색과 AI에게는 빈 페이지입니다.',
+        fix: '서버가 HTML을 보낼 때 본문을 함께 보내야 합니다(SSR·프리렌더). 리액트·뷰로 만든 사이트는 Next.js 같은 서버 렌더링이나 프리렌더가 필요하고, 카페24·워드프레스·그누보드는 대개 이미 서버 렌더링입니다. 설정 한 줄로 끝나는 경우도 많으니 개발자에게 "봇이 받는 HTML에 본문이 있나"부터 물어보세요.'
+      },
+      'title': {
+        q: '탭 제목이 페이지마다 다르고 10~60자로 들어 있나요?',
+        why: 'AI 검색은 페이지 제목을 문서의 주제로 씁니다. 모든 페이지가 같은 제목이면 어느 페이지가 무엇인지 구분되지 않습니다.',
+        fix: '페이지마다 "무엇을 파는지 + 누구를 위한 것인지"를 넣으세요. 예: 《즐거운 지혜》 니체 | 유아이북스.',
+        snippet: '<title>《책 제목》 | 회사명</title>'
+      },
+      'h1': {
+        q: '페이지마다 h1이 하나씩 있나요?',
+        why: 'h1은 그 페이지의 대표 제목입니다. AI는 h1과 소제목(h2)을 목차처럼 읽습니다.',
+        fix: '한 페이지에 h1 하나. 로고나 회사명만 넣기보다 "이 페이지가 파는 것"을 넣으면 클릭과 인용이 같이 늘어납니다.'
+      },
+      'indexing': {
+        q: '소스에 noindex(검색 제외)가 없나요?',
+        why: 'noindex가 있으면 구글·네이버가 페이지를 검색 결과에서 뺍니다. AI 검색도 대개 이 색인을 거치기 때문에, 이 한 줄이 있으면 나머지 점수는 의미가 없습니다.',
+        fix: '검수용·임시 페이지가 아니라면 <meta name="robots" content="noindex"> 를 지우세요. 개발·스테이징 사이트에서 그대로 올라온 경우가 흔합니다.',
+        snippet: '<!-- 지울 것 -->\n<meta name="robots" content="noindex">'
+      },
+      'canonical': {
+        q: 'canonical이 그 페이지의 주소를 가리키나요?',
+        why: 'canonical은 "이 페이지의 원본은 여기"라고 검색엔진에 선언하는 태그입니다. 전부 홈을 가리키면 검색엔진은 모든 페이지를 홈의 복사본으로 보고, 상세 페이지가 각각 검색에 걸리지 않습니다.',
+        fix: '페이지마다 자기 주소를 넣으세요. 추적 파라미터(?utm_source=...)와 세션 값은 뺀 주소가 좋습니다.',
+        snippet: '<link rel="canonical" href="{PAGE_URL}">'
+      },
+      'meta-desc': {
+        q: 'meta description이 50~160자로 페이지마다 다르게 들어 있나요?',
+        why: 'AI가 답을 만들 때 인용하는 문장 후보입니다. 없으면 페이지 첫 부분을 기계적으로 잘라 쓰기 때문에, 소개 문구나 메뉴 이름이 인용됩니다.',
+        fix: '고객이 실제로 검색할 말을 넣어 한두 문장. 대상·가격·차별점이 들어가면 인용 확률이 올라갑니다.',
+        snippet: '<meta name="description" content="50~160자. 이 페이지가 누구에게 무엇을 주는지 한두 문장으로.">'
+      },
+      'og-title': {
+        q: 'og:title이 들어 있나요?',
+        why: '공유 카드와 AI 요약에 쓰이는 제목입니다. 비어 있으면 링크만 덩그러니 붙어 클릭이 줄어듭니다.',
+        fix: '페이지 제목과 같아도 되지만, 공유 화면에서 읽히도록 조금 더 사람 말로 쓰세요.',
+        snippet: '<meta property="og:title" content="공유될 때 보일 제목">'
+      },
+      'og-desc': {
+        q: 'og:description이 들어 있나요?',
+        why: '카카오톡·문자·SNS 공유 카드의 두 줄 설명입니다. 여기가 비면 공유할 때 회사 소개나 저작권 문구가 대신 나옵니다.',
+        fix: '한두 문장(약 80자). 가격이나 혜택 한 가지를 넣으면 반응이 다릅니다.',
+        snippet: '<meta property="og:description" content="공유 카드에 보일 한두 문장">'
+      },
+      'og-image': {
+        q: 'og:image가 https로 시작하는 절대 주소인가요?',
+        why: '공유 카드 이미지가 클릭률을 좌우합니다. 상대 경로(/img.png)는 페이스북·링크드인·일부 메신저에서 깨지는 경우가 있습니다.',
+        fix: '1200×630 크기, 절대 주소로 넣으세요.',
+        snippet: '<meta property="og:image" content="https://내주소/share.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
+      },
+      'json-ld': {
+        q: '소스에 application/ld+json 스크립트가 있나요?',
+        why: '구조화 데이터는 기계가 읽는 사업 정보입니다. 없으면 AI는 화면 글자만 보고 추측합니다. 추측은 경쟁사 이름으로 채워지기 쉽습니다.',
+        fix: '본문 맨 아래에 script 한 덩어리부터 넣으세요. Organization과 페이지 유형 스키마를 함께 넣으면 됩니다.',
+        snippet: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Organization",\n  "name": "회사명",\n  "url": "https://내주소"\n}\n<\/script>'
+      },
+      'schema-org': {
+        q: 'Organization(회사·상호) 스키마가 있나요?',
+        why: '상호·주소·SNS를 묶어 AI가 "이 브랜드가 무엇인지" 알게 합니다. "○○는 어디 있는 회사야?" 같은 브랜드 질문의 답 근거가 됩니다.',
+        fix: '이름·주소·전화·sameAs(블로그·인스타·유튜브 주소)를 채우세요. 푸터에만 있는 정보를 스키마로 옮기는 일입니다.',
+        snippet: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Organization",\n  "name": "회사명",\n  "url": "https://내주소",\n  "logo": "https://내주소/logo.png",\n  "telephone": "02-000-0000",\n  "address": { "@type": "PostalAddress", "addressLocality": "서울", "streetAddress": "도로명 주소" },\n  "sameAs": ["https://blog.naver.com/...", "https://www.instagram.com/..."]\n}\n<\/script>'
+      },
+      'schema-faq': {
+        q: 'FAQPage 스키마가 있나요?',
+        why: 'AI 검색이 가장 좋아하는 형태가 질문과 답입니다. 페이지 아래에 FAQ를 이미 써 두었는데 스키마만 없다면, 그 내용은 AI에게 거의 보이지 않습니다.',
+        fix: '화면에 실제로 보이는 질문·답만 옮겨 담으세요. 화면에 없는 내용을 넣으면 검색엔진 규정 위반입니다.',
+        snippet: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "FAQPage",\n  "mainEntity": [\n    {\n      "@type": "Question",\n      "name": "배송은 얼마나 걸리나요?",\n      "acceptedAnswer": { "@type": "Answer", "text": "결제 후 1~2일 안에 출고됩니다." }\n    }\n  ]\n}\n<\/script>'
+      },
+      'schema-core': {
+        q: (it.label || '') + '에 맞는 대표 스키마가 있나요?',
+        why: 'AI가 "가격이 얼마인가요", "저자가 누구인가요" 같은 질문에 답하려면 그 정보가 스키마 안에 있어야 합니다. 화면에만 있으면 절반은 버리는 셈입니다.',
+        fix: it.coreFix,
+        snippet: CORE_SNIPPETS[ctx.industryKey] || CORE_SNIPPETS.content
+      },
+      'schema-bc': {
+        q: 'BreadcrumbList(경로) 스키마가 있나요?',
+        why: '홈 › 도서 › 이 책처럼 사이트 구조를 알려 줍니다. 검색 결과에 경로가 표시되고, AI가 상위 주제를 이해하는 데도 쓰입니다.',
+        fix: '화면의 빵부스러기 메뉴를 그대로 스키마로 옮기면 됩니다.',
+        snippet: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "BreadcrumbList",\n  "itemListElement": [\n    { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://내주소/" },\n    { "@type": "ListItem", "position": 2, "name": "도서", "item": "https://내주소/books" }\n  ]\n}\n<\/script>'
+      },
+      'robots': {
+        q: 'robots.txt가 있고 GPTBot·ClaudeBot·PerplexityBot을 막지 않나요?',
+        why: 'AI 크롤러를 막아 두면 아무리 잘 써도 읽히지 않습니다. 보안 플러그인이나 호스팅 기본 설정이 조용히 막아 둔 경우가 많습니다.',
+        fix: '루트의 /robots.txt를 열어 확인하세요. 막는 규칙이 없다면 아래처럼 두 줄이면 충분합니다.',
+        snippet: 'User-agent: *\nAllow: /\n\nSitemap: https://내주소/sitemap.xml'
+      },
+      'sitemap': {
+        q: 'sitemap.xml이 있나요?',
+        why: '새 페이지와 새 책을 검색엔진에 빨리 알리는 통로입니다. 없으면 발견이 몇 주 늦어집니다.',
+        fix: '/sitemap.xml 주소를 만들고 robots.txt에 한 줄 적으세요. 카페24·워드프레스는 대개 자동 생성됩니다.',
+        snippet: 'Sitemap: https://내주소/sitemap.xml'
+      },
+      'llms': {
+        q: '/llms.txt 파일을 두고 있나요?',
+        why: 'AI에게 "우리 사이트의 핵심 페이지는 이것"이라고 알려 주는 제안 표준입니다. 아직 선택 사항이지만, 붙여 두면 손해가 없고 AI 크롤러가 사이트 구조를 빠르게 파악합니다.',
+        fix: '루트에 /llms.txt를 만들고 제목·한 줄 소개·주요 페이지 링크를 적으세요.',
+        snippet: '# 회사명\n> 한 줄 소개\n\n## 주요 페이지\n- [도서 목록](https://내주소/books): 출간 도서 전체\n- [전자책 제작](https://내주소/ebook): 제작·유통 안내'
+      }
+    };
+    return T;
+  }
+
+  var CORE_SNIPPETS = {
+    book: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Book",\n  "name": "책 제목",\n  "author": { "@type": "Person", "name": "저자" },\n  "isbn": "9791100000000",\n  "datePublished": "2026-01-05",\n  "inLanguage": "ko",\n  "publisher": { "@type": "Organization", "name": "출판사명" },\n  "offers": { "@type": "Offer", "price": "18000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock" }\n}\n<\/script>',
+    product: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Product",\n  "name": "상품명",\n  "image": ["https://내주소/상품.jpg"],\n  "description": "상품 설명",\n  "brand": { "@type": "Brand", "name": "브랜드" },\n  "offers": { "@type": "Offer", "price": "29000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://내주소/상품" }\n}\n<\/script>',
+    service: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Service",\n  "name": "서비스명",\n  "provider": { "@type": "Organization", "name": "상호" },\n  "areaServed": "KR",\n  "offers": { "@type": "Offer", "price": "150000", "priceCurrency": "KRW" }\n}\n<\/script>',
+    content: '<script type="application/ld+json">\n{\n  "@context": "https://schema.org",\n  "@type": "Article",\n  "headline": "글 제목",\n  "datePublished": "2026-01-05",\n  "dateModified": "2026-01-05",\n  "author": { "@type": "Person", "name": "작성자" },\n  "publisher": { "@type": "Organization", "name": "회사명" }\n}\n<\/script>'
+  };
+
+  /* ---------------------------------------------------------------
+   * 5. 진단 실행 — HTML 모드
+   * ------------------------------------------------------------- */
+  function analyzeHtml(input) {
+    input = input || {};
+    var html = String(input.html || '');
+    var industryKey = INDUSTRIES[input.industry] ? input.industry : 'content';
+    var industry = INDUSTRIES[industryKey];
+    var pageUrl = cleanUrl(input.pageUrl);
+    var crawlFiles = input.crawlFiles || {};
+    var snippetCtx = { industry: industry, industryKey: industryKey, pageUrl: pageUrl };
+
+    if (!html.trim()) {
+      return { empty: true, score: 0, max: 100, grade: 'D' };
+    }
+
+    var meta = collectMeta(html);
+    var title = getTitle(html);
+    var canonical = getCanonical(html);
+    var text = visibleText(html);
+    var textLen = text.length;
+    var h1Count = countTag(html, 'h1');
+    var ld = collectJsonLd(html);
+    var types = ld.types;
+    var robotsMeta = (meta.names.robots || '').toLowerCase();
+    var desc = meta.names.description || '';
+    var ogTitle = meta.props['og:title'] || '';
+    var ogDesc = meta.props['og:description'] || '';
+    var ogImage = meta.props['og:image'] || '';
+    var items = [];
+    var T = buildItems(snippetCtx);
+
+    function push(id, earned, status, detail, extra) {
+      var def = RUBRIC.find(function (r) { return r.id === id; });
+      var patch = extra || {};
+      items.push({
+        id: def.id,
+        cat: def.cat,
+        title: def.title,
+        weight: def.weight,
+        critical: def.critical,
+        question: patch.q || T[id].q,
+        why: patch.why || T[id].why,
+        fix: patch.fix || T[id].fix,
+        snippet: patch.snippet !== undefined ? patch.snippet : (T[id].snippet || ''),
+        earned: Math.max(0, Math.min(def.weight, Math.round(earned))),
+        status: status,
+        detail: detail || ''
+      });
+    }
+
+    /* --- 본문 --- */
+    var bodyScore, bodyStatus, bodyDetail;
+    if (textLen >= 2000) { bodyScore = 18; bodyStatus = 'pass'; bodyDetail = '본문 ' + textLen.toLocaleString('ko-KR') + '자 — 크롤러가 그대로 읽습니다.'; }
+    else if (textLen >= 1200) { bodyScore = 15; bodyStatus = 'warn'; bodyDetail = '본문 ' + textLen.toLocaleString('ko-KR') + '자 — 조금 얇습니다. 2,000자 안팎이 안전합니다.'; }
+    else if (textLen >= 600) { bodyScore = 10; bodyStatus = 'warn'; bodyDetail = '본문 ' + textLen.toLocaleString('ko-KR') + '자 — 크롤러가 읽을 내용이 부족합니다.'; }
+    else if (textLen >= 200) { bodyScore = 5; bodyStatus = 'fail'; bodyDetail = '본문 ' + textLen.toLocaleString('ko-KR') + '자 — 사실상 빈 페이지에 가깝습니다.'; }
+    else {
+      bodyScore = 0; bodyStatus = 'fail';
+      var looksSpa = /<div[^>]+id\s*=\s*["'](root|app|__next|__nuxt)["']/i.test(html) || /<script[^>]+src=/i.test(html);
+      bodyDetail = '본문 ' + textLen + '자' + (looksSpa ? ' — 자바스크립트가 화면을 그리는 빈 껍데기(CSR) 구조입니다.' : ' — 본문 텍스트가 거의 없습니다.');
+    }
+    push('body-text', bodyScore, bodyStatus, bodyDetail);
+
+    /* --- title --- */
+    if (!title) push('title', 0, 'fail', 'title 태그가 없습니다.');
+    else if (title.length < 10) push('title', 2, 'warn', 'title ' + title.length + '자 — 너무 짧습니다. "' + clip(title, 40) + '"');
+    else if (title.length > 60) push('title', 3, 'warn', 'title ' + title.length + '자 — 검색 결과에서 잘립니다. "' + clip(title, 40) + '…"');
+    else push('title', 5, 'pass', 'title ' + title.length + '자 — "' + clip(title, 40) + '"');
+
+    /* --- h1 --- */
+    if (h1Count === 1) push('h1', 3, 'pass', 'h1 1개.');
+    else if (h1Count === 0) push('h1', 0, 'fail', 'h1이 없습니다.');
+    else push('h1', 1, 'warn', 'h1이 ' + h1Count + '개 — 하나만 쓰는 편이 좋습니다.');
+
+    /* --- noindex --- */
+    if (/noindex|none/.test(robotsMeta)) {
+      push('indexing', 0, 'fail', 'meta robots="' + robotsMeta + '" — 검색에서 제외됩니다.');
+    } else {
+      push('indexing', 4, 'pass', robotsMeta ? 'meta robots="' + robotsMeta + '" — 색인 허용.' : 'noindex 없음.');
+    }
+
+    /* --- canonical --- */
+    if (canonical === null) {
+      push('canonical', 0, 'fail', 'canonical 태그가 없습니다.');
+    } else if (!canonical) {
+      push('canonical', 0, 'fail', 'canonical 태그는 있지만 주소가 비어 있습니다.');
+    } else if (pageUrl) {
+      var selfKey = normalizeForCompare(pageUrl);
+      var canonKey = normalizeForCompare(canonical, pageUrl);
+      if (!canonKey) push('canonical', 5, 'warn', 'canonical="' + clip(canonical, 60) + '" — 주소 형식을 읽지 못했습니다.');
+      else if (canonKey === selfKey) push('canonical', 10, 'pass', '자기 주소를 가리킵니다.');
+      else push('canonical', 3, 'fail', '다른 주소를 가리킵니다 — canonical="' + clip(canonical, 60) + '", 이 페이지="' + clip(pageUrl, 60) + '". 이대로면 이 페이지는 검색에서 "복사본"으로 처리됩니다.');
+    } else if (!/^https?:\/\//i.test(canonical) && !/^\//.test(canonical)) {
+      push('canonical', 4, 'warn', 'canonical="' + clip(canonical, 60) + '" — 상대 경로나 잘못된 형식입니다. 절대 주소로 쓰세요.');
+    } else {
+      push('canonical', 10, 'pass', 'canonical="' + clip(canonical, 60) + '" — 페이지 주소를 함께 넣으면 자기 주소인지까지 확인합니다.');
+    }
+
+    /* --- meta description --- */
+    if (!desc) push('meta-desc', 0, 'fail', 'meta description이 없습니다.');
+    else if (desc.length < 50) push('meta-desc', 4, 'warn', desc.length + '자 — 너무 짧습니다. 80~150자가 알맞습니다.');
+    else if (desc.length > 160) push('meta-desc', 5, 'warn', desc.length + '자 — 검색 결과에서 잘립니다.');
+    else push('meta-desc', 8, 'pass', desc.length + '자 — "' + clip(desc, 60) + '"');
+
+    /* --- og --- */
+    if (ogTitle) push('og-title', 5, 'pass', '"' + clip(ogTitle, 50) + '"');
+    else push('og-title', 0, 'fail', 'og:title이 없습니다.');
+
+    if (ogDesc) push('og-desc', 5, 'pass', ogDesc.length + '자');
+    else push('og-desc', 0, 'fail', 'og:description이 없습니다.');
+
+    if (!ogImage) push('og-image', 0, 'fail', 'og:image가 없습니다.');
+    else if (/^https?:\/\//i.test(ogImage)) push('og-image', 4, 'pass', '절대 주소: ' + clip(ogImage, 60));
+    else push('og-image', 2, 'warn', '상대 주소("' + clip(ogImage, 40) + '") — 일부 메신저에서 이미지가 깨집니다.');
+
+    /* --- 구조화 데이터 --- */
+    if (ld.blocks === 0) push('json-ld', 0, 'fail', 'JSON-LD 스크립트가 없습니다.');
+    else if (types.length === 0) push('json-ld', 2, 'warn', ld.blocks + '개 블록이 있지만 @type을 찾지 못했습니다.' + (ld.errors.length ? ' (오류: ' + ld.errors[0] + ')' : ''));
+    else push('json-ld', 6, 'pass', ld.blocks + '개 블록, 유형: ' + types.join(', '));
+
+    if (hasAnyType(types, ['organization', 'localbusiness', 'onlineStore'.toLowerCase(), 'store', 'corporation', 'educationalorganization', 'restaurant', 'professionalservice'])) {
+      push('schema-org', 6, 'pass', 'Organization 계열 스키마가 있습니다.');
+    } else push('schema-org', 0, 'fail', 'Organization 스키마가 없습니다.');
+
+    if (hasAnyType(types, ['faqpage', 'qapage'])) push('schema-faq', 6, 'pass', 'FAQPage 스키마가 있습니다.');
+    else push('schema-faq', 0, 'fail', 'FAQPage 스키마가 없습니다.' + (/faq|질문|자주\s*묻/i.test(html) ? ' 화면에는 FAQ로 보이는 내용이 있는데 스키마가 없습니다 — 가장 값싼 개선입니다.' : ''));
+
+    if (hasAnyType(types, industry.coreTypes)) {
+      push('schema-core', 6, 'pass', industry.coreLabel + ' 스키마가 있습니다.');
+    } else {
+      push('schema-core', 0, 'fail', industry.coreLabel + ' 스키마가 없습니다. 기대 유형: ' + industry.coreExample);
+    }
+
+    if (hasAnyType(types, ['breadcrumblist'])) push('schema-bc', 4, 'pass', 'BreadcrumbList가 있습니다.');
+    else push('schema-bc', 0, 'fail', 'BreadcrumbList 스키마가 없습니다.');
+
+    /* --- 크롤링 안내 파일 (직접 확인 항목) --- */
+    addCrawlItems(items, push, crawlFiles);
+
+    return finish(items, {
+      mode: 'html',
+      industry: industryKey,
+      industryLabel: industry.label,
+      pageUrl: pageUrl,
+      textLength: textLen,
+      jsonLdTypes: types,
+      jsonLdErrors: ld.errors,
+      crawlFiles: crawlFiles
+    });
+  }
+
+  /* ---------------------------------------------------------------
+   * 6. 진단 실행 — 1분 체크리스트
+   * ------------------------------------------------------------- */
+  function analyzeChecklist(input) {
+    input = input || {};
+    var answers = input.answers || {};
+    var industryKey = INDUSTRIES[input.industry] ? input.industry : 'content';
+    var industry = INDUSTRIES[industryKey];
+    var pageUrl = cleanUrl(input.pageUrl);
+    var T = buildItems({ industry: industry, industryKey: industryKey, pageUrl: pageUrl });
+    var items = [];
+
+    function push(id, earned, status, detail, extra) {
+      var def = RUBRIC.find(function (r) { return r.id === id; });
+      var patch = extra || {};
+      items.push({
+        id: def.id, cat: def.cat, title: def.title, weight: def.weight, critical: def.critical,
+        question: patch.q || T[id].q, why: patch.why || T[id].why, fix: patch.fix || T[id].fix,
+        snippet: patch.snippet !== undefined ? patch.snippet : (T[id].snippet || ''),
+        earned: earned, status: status, detail: detail || ''
+      });
+    }
+
+    CHECKLIST.forEach(function (c) {
+      var a = answers[c.id] || 'unknown';
+      var status = a === 'yes' ? 'pass' : (a === 'no' ? 'fail' : 'unknown');
+      var detail = a === 'yes' ? '체크리스트에서 "예"로 답했습니다.' : a === 'no' ? '체크리스트에서 "아니오"로 답했습니다.' : '아직 확인하지 않았습니다.';
+      c.items.forEach(function (itemId) {
+        var def = RUBRIC.find(function (r) { return r.id === itemId; });
+        // 문항 하나가 여러 항목을 대표하므로, "예"면 항목 본래 배점을 그대로 줍니다.
+        // (CHECKLIST의 문항 배점 = 소속 항목 배점의 합)
+        push(itemId, status === 'pass' ? def.weight : 0, status, detail);
+      });
+    });
+
+    return finish(items, {
+      mode: 'checklist',
+      industry: industryKey,
+      industryLabel: industry.label,
+      pageUrl: pageUrl,
+      textLength: null,
+      jsonLdTypes: [],
+      crawlFiles: {}
+    });
+  }
+
+  function addCrawlItems(items, push, crawlFiles) {
+    var map = [
+      { id: 'robots', key: 'robots', label: 'robots.txt' },
+      { id: 'sitemap', key: 'sitemap', label: 'sitemap.xml' },
+      { id: 'llms', key: 'llms', label: 'llms.txt' }
+    ];
+    map.forEach(function (m) {
+      var def = RUBRIC.find(function (r) { return r.id === m.id; });
+      var state = crawlFiles[m.key] || 'unknown';
+      var status = state === 'yes' ? 'pass' : (state === 'no' ? 'fail' : 'unknown');
+      var detail = state === 'yes' ? m.label + ' 있음 — 직접 확인했습니다.' : state === 'no' ? m.label + ' 없음 — 직접 확인했습니다.' : m.label + ' 확인하지 않았습니다.';
+      push(m.id, state === 'yes' ? def.weight : 0, status, detail);
+    });
+  }
+
+  /* ---------------------------------------------------------------
+   * 7. 집계 · 등급 · 요약
+   * ------------------------------------------------------------- */
+  function finish(items, ctx) {
+    var score = items.reduce(function (s, i) { return s + i.earned; }, 0);
+    var max = items.reduce(function (s, i) { return s + i.weight; }, 0);
+    var categories = CATEGORIES.map(function (c) {
+      var own = items.filter(function (i) { return i.cat === c.id; });
+      return {
+        id: c.id,
+        label: c.label,
+        score: own.reduce(function (s, i) { return s + i.earned; }, 0),
+        max: own.reduce(function (s, i) { return s + i.weight; }, 0)
+      };
+    });
+
+    var unknown = items.filter(function (i) { return i.status === 'unknown'; });
+    var loss = items
+      .filter(function (i) { return i.status !== 'pass' && i.status !== 'unknown'; })
+      .map(function (i) { return Object.assign({}, i, { lost: i.weight - i.earned }); })
+      .sort(function (a, b) {
+        if (a.critical !== b.critical) return a.critical ? -1 : 1;
+        return b.lost - a.lost;
+      });
+
+    var top = loss.slice(0, 3);
+    // 감점 항목이 3개보다 적으면 "확인하지 못한 항목"으로 채웁니다.
+    // 아직 확인하지 않은 것이 다음에 할 일이기 때문입니다.
+    if (top.length < 3) {
+      var unk = items
+        .filter(function (i) { return i.status === 'unknown'; })
+        .sort(function (a, b) { return b.weight - a.weight; })
+        .slice(0, 3 - top.length)
+        .map(function (i) { return Object.assign({}, i, { lost: i.weight, unknown: true }); });
+      top = top.concat(unk);
+    }
+    var g = gradeOf(score);
+
+    return {
+      mode: ctx.mode,
+      score: score,
+      max: max,
+      grade: g.grade,
+      gradeLabel: g.label,
+      verdict: g.verdict,
+      categories: categories,
+      items: items,
+      top: top,
+      unknownCount: unknown.length,
+      unknownPoints: unknown.reduce(function (s, i) { return s + i.weight; }, 0),
+      industry: ctx.industry,
+      industryLabel: ctx.industryLabel,
+      pageUrl: ctx.pageUrl,
+      textLength: ctx.textLength,
+      jsonLdTypes: ctx.jsonLdTypes || [],
+      jsonLdErrors: ctx.jsonLdErrors || [],
+      crawlFiles: ctx.crawlFiles || {}
+    };
+  }
+
+  function gradeOf(score) {
+    if (score >= 90) return { grade: 'S', label: 'AI 검색 준비 완료', verdict: 'AI 검색이 읽기 좋은 상태입니다. 남은 것은 콘텐츠 싸움입니다. 어떤 질문에 답할 글을 더 쌓을지가 다음 과제입니다.' };
+    if (score >= 75) return { grade: 'A', label: '거의 다 됐습니다', verdict: '기본은 갖췄습니다. 빠진 두세 곳만 채우면 AI가 인용할 수 있는 사이트가 됩니다.' };
+    if (score >= 60) return { grade: 'B', label: '절반은 되어 있습니다', verdict: '뼈대는 있는데 구조화 데이터와 본문 노출에서 점수가 샙니다. 여기서 20점을 더 올리는 데 걸리는 시간이 가장 짧습니다.' };
+    if (score >= 40) return { grade: 'C', label: 'AI에게 거의 안 보입니다', verdict: 'AI 검색에는 지금 거의 보이지 않는 상태입니다. 순서대로 고치면 한 달 안에 답이 달라집니다.' };
+    return { grade: 'D', label: '읽을 수 없는 상태', verdict: '지금 AI와 검색엔진은 이 페이지를 거의 읽지 못합니다. 본문 노출과 canonical부터 손대야 나머지가 의미를 갖습니다.' };
+  }
+
+  function clip(s, n) {
+    s = String(s == null ? '' : s);
+    return s.length > n ? s.slice(0, n) + '…' : s;
+  }
+
+  /* 결과를 문자로 복사할 때 쓰는 요약 (앱에서도 사용) */
+  function toPlainText(r) {
+    if (!r || r.empty) return '';
+    var lines = [];
+    lines.push('[AI 검색(GEO) 자가진단 결과]');
+    lines.push('점수: ' + r.score + ' / ' + r.max + ' (' + r.grade + ' · ' + r.gradeLabel + ')');
+    if (r.pageUrl) lines.push('대상: ' + r.pageUrl);
+    lines.push('진단 방식: ' + (r.mode === 'checklist' ? '1분 체크리스트' : 'HTML 소스 분석') + ' / 업종: ' + r.industryLabel);
+    lines.push('');
+    lines.push('■ 먼저 고칠 것');
+    r.top.forEach(function (i, n) {
+      lines.push((n + 1) + '. ' + i.title + (i.unknown ? ' (미확인, ' + i.weight + '점)' : ' (-' + i.lost + '점)'));
+      if (i.detail) lines.push('   ' + i.detail);
+    });
+    lines.push('');
+    lines.push('■ 영역별 점수');
+    r.categories.forEach(function (c) { lines.push('- ' + c.label + ': ' + c.score + '/' + c.max); });
+    if (r.unknownCount) lines.push('※ 확인하지 못한 항목 ' + r.unknownCount + '개(' + r.unknownPoints + '점)는 0점으로 계산했습니다.');
+    lines.push('');
+    lines.push('■ 항목별');
+    r.items.forEach(function (i) {
+      var mark = i.status === 'pass' ? 'O' : i.status === 'warn' ? '△' : i.status === 'unknown' ? '?' : 'X';
+      lines.push(mark + ' ' + i.title + ' ' + i.earned + '/' + i.weight + (i.detail ? ' — ' + i.detail : ''));
+    });
+    lines.push('');
+    lines.push('진단: geo-self-checker · 1:1 정밀 진단은 크몽에서');
+    return lines.join('\n');
+  }
+
+  return {
+    INDUSTRIES: INDUSTRIES,
+    RUBRIC: RUBRIC,
+    CATEGORIES: CATEGORIES,
+    CHECKLIST: CHECKLIST,
+    analyzeHtml: analyzeHtml,
+    analyzeChecklist: analyzeChecklist,
+    gradeOf: gradeOf,
+    visibleText: visibleText,
+    toPlainText: toPlainText,
+    _internal: { collectMeta: collectMeta, collectJsonLd: collectJsonLd, getCanonical: getCanonical, parseAttrs: parseAttrs }
+  };
+});
+</script>
+<script>
+/*!
+ * samples.js — "예시로 보기"에 쓰는 데모 HTML
+ * 실제 사이트가 아니라 진단 결과를 보여 주기 위한 가상의 출판사(한결북스) 페이지입니다.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.GEOSamples = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var GOOD = [
+    '<!doctype html>',
+    '<html lang="ko">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>《천천히 읽는 세계사》 1권 | 한결북스</title>',
+    '<meta name="description" content="한결북스가 펴낸 《천천히 읽는 세계사》 1권. 고대 문명부터 로마까지, 하루 20분씩 읽는 세계사 입문서. 18,000원, 전자책 동시 출간.">',
+    '<link rel="canonical" href="https://han-gyeol.kr/books/1024">',
+    '<meta property="og:title" content="《천천히 읽는 세계사》 1권 — 하루 20분 세계사 입문">',
+    '<meta property="og:description" content="고대 문명부터 로마까지 3,000년을 30개 장으로. 중학생부터 성인까지 혼자 읽는 세계사.">',
+    '<meta property="og:image" content="https://han-gyeol.kr/img/world-history-1.jpg">',
+    '<meta property="og:image:width" content="1200">',
+    '<meta property="og:image:height" content="630">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"한결북스","url":"https://han-gyeol.kr","logo":"https://han-gyeol.kr/logo.png","telephone":"02-000-0000","sameAs":["https://blog.naver.com/hangyeolbooks","https://www.instagram.com/hangyeolbooks"]}<\/script>',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Book","name":"천천히 읽는 세계사 1","author":{"@type":"Person","name":"김도현"},"isbn":"9791100001234","datePublished":"2026-10-20","inLanguage":"ko","numberOfPages":320,"publisher":{"@type":"Organization","name":"한결북스"},"offers":{"@type":"Offer","price":"18000","priceCurrency":"KRW","availability":"https://schema.org/InStock"}}<\/script>',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"전자책도 있나요?","acceptedAnswer":{"@type":"Answer","text":"종이책과 같은 날 전자책도 출간했습니다."}},{"@type":"Question","name":"중학생이 읽을 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"중학생부터 읽도록 썼습니다."}}]}<\/script>',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"홈","item":"https://han-gyeol.kr/"},{"@type":"ListItem","position":2,"name":"도서","item":"https://han-gyeol.kr/books"},{"@type":"ListItem","position":3,"name":"천천히 읽는 세계사 1","item":"https://han-gyeol.kr/books/1024"}]}<\/script>',
+    '</head>',
+    '<body>',
+    '<header><nav><a href="/">한결북스</a> <a href="/books">도서</a> <a href="/about">출판사 소개</a></nav></header>',
+    '<main>',
+    '<h1>천천히 읽는 세계사 1 — 고대 문명에서 로마까지</h1>',
+    '<p>세계사는 외울 것이 많아서 어렵다고들 합니다. 이 책은 반대로 갑니다. 한 장에 한 사건, 하루 20분이면 한 장을 읽습니다. 서른 장을 넘기면 3,000년이 지나 있습니다.</p>',
+    '<p>1권은 메소포타미아의 도시 국가부터 로마의 몰락까지 다룹니다. 연표를 외우게 하지 않고, 그때 사람들이 왜 그런 선택을 했는지에 집중했습니다. 중학생이 혼자 읽어도 막히지 않도록 어려운 말은 그 자리에서 풀어 썼습니다.</p>',
+    '<h2>이 책을 만든 이유</h2>',
+    '<p>한결북스는 2011년부터 청소년 교양서를 만들어 왔습니다. 현장에서 늘 같은 이야기를 들었습니다. 세계사 책은 두껍고, 읽다가 포기한다는 것입니다. 두꺼운 책을 얇게 줄이는 대신, 한 권을 얇게 나누기로 했습니다. 한 권에 한 시대, 한 장에 한 사건입니다.</p>',
+    '<p>집필은 김도현 선생님이 맡았습니다. 고등학교에서 17년 동안 세계사를 가르쳤고, 지금은 교재를 만듭니다. 선생님은 원고를 쓸 때마다 "학생이 이 문장에서 멈추지 않을까"를 먼저 확인했습니다. 그래서 이 책에는 한 문장이 길게 이어지는 대목이 없습니다.</p>',
+    '<h2>이런 분께 맞습니다</h2>',
+    '<p>세계사가 늘 첫 장에서 멈추는 분, 아이에게 역사를 권하고 싶은데 어떤 책부터 줘야 할지 모르는 분, 뉴스에 나오는 국제 문제의 배경이 궁금한 분. 시험 대비용 요약집을 찾는 분께는 맞지 않습니다. 이 책에는 연표가 아니라 이야기가 있습니다.</p>',
+    '<p>본문은 320쪽, 하루 20분씩 30일이면 한 번 다 읽습니다. 각 장 끝에는 그 시대를 한 장으로 정리한 지도가 하나씩 들어갑니다. 글만 읽고 지나가면 남지 않는 것이 있어서 지도를 붙였습니다.</p>',
+    '<h2>차례</h2>',
+    '<ul><li>1장 우루크의 벽돌 — 도시가 처음 생겼을 때</li><li>2장 함무라비의 법 — 글로 남긴 첫 약속</li><li>3장 나일의 달력 — 농사가 시간을 만들다</li><li>4장 아테네의 광장 — 처음으로 투표한 사람들</li><li>5장 로마의 길 — 제국을 이은 돌과 법</li><li>6장 마지막 황제 — 로마가 사라진 날</li></ul>',
+    '<h2>가격과 구성</h2>',
+    '<p>종이책 18,000원, 전자책 12,000원입니다. 종이책에는 시대별 지도 12장이 컬러로 들어가고, 전자책에는 확대해서 볼 수 있도록 지도 파일을 따로 넣었습니다. 두 판본 모두 부가세가 포함된 가격입니다.</p>',
+    '<p>2권은 내년 봄에 나옵니다. 근대에서 현대까지, 이번에는 혁명과 전쟁이 중심입니다. 1권을 읽고 2권을 기다리는 분들이 계셔서 예약 판매를 준비하고 있습니다. 소식은 출판사 소식란과 뉴스레터로 먼저 알립니다.</p>',
+    '<h2>먼저 읽은 분들</h2>',
+    '<p>"아이가 중2인데 사흘 만에 다 읽었습니다. 다음 권이 언제 나오냐고 묻습니다." — 서점 구매 후기</p>',
+    '<p>"연표가 없어서 처음엔 불안했는데, 읽고 나니 흐름이 남습니다. 출근길에 한 장씩 읽었습니다." — 독자 메일</p>',
+    '<h2>교재로 쓰시는 분들</h2>',
+    '<p>학교와 도서관에서 이 책을 함께 읽는 경우가 늘었습니다. 한 장이 짧아서 수업 한 시간에 두 장을 읽고 이야기하기에 맞습니다. 지도가 장마다 있어서, 읽고 나서 지도 위에 이름을 붙이는 활동을 하시는 선생님도 있습니다.</p>',
+    '<p>독서 모임에서는 한 주에 두 장씩 읽고 만나는 방식을 권합니다. 열다섯 주면 1권이 끝납니다. 모임에서 나온 질문은 출판사로 보내 주시면 저자가 답을 적어 드립니다. 지금까지 열두 모임과 그렇게 했습니다.</p>',
+    '<h2>책을 고르실 때</h2>',
+    '<p>비슷한 책으로 두꺼운 세계사 통사가 있습니다. 시간이 넉넉하고 한 번에 흐름을 잡고 싶은 분께는 그쪽이 낫습니다. 이 책은 출퇴근길이나 잠들기 전처럼 짧게 읽는 시간을 가정합니다. 대신 읽는 동안 멈추지 않는 것을 목표로 했습니다.</p>',
+    '<p>전자책은 스마트폰 화면에 맞춰 글자 크기와 줄 간격을 조정했습니다. 지도는 두 손가락으로 확대할 수 있고, 각 장 첫머리에 그 장의 시대를 한눈에 보는 짧은 연표가 들어갑니다.</p>',
+    '<p>종이책은 손에 들고 다니기 좋은 판형으로 만들었습니다. 가방에 넣고 다니면서 한 장씩 읽기 좋은 크기입니다. 표지에는 책의 첫 장면인 우루크의 벽돌을 그린 그림을 썼습니다.</p>',
+    '<h2>만든 사람들</h2>',
+    '<p>기획 한결북스 편집부, 글 김도현, 지도 이서윤, 교정 김민아. 2025년 가을에 기획을 시작해 2026년 10월에 첫 인쇄를 찍었습니다. 초판 3,000부입니다.</p>',
+    '<h2>자주 묻는 질문</h2>',
+    '<p>전자책도 있나요? 네, 종이책과 같은 날 출간했습니다. 교보문고·예스24·리디에서 살 수 있습니다.</p>',
+    '<p>아이가 중학생인데 읽을 수 있을까요? 중학생부터 읽도록 썼습니다. 초등 고학년이 읽어도 어렵지 않다는 서점 후기가 있습니다.</p>',
+    '<p>환불은 어떻게 되나요? 종이책은 받은 날부터 7일 안에, 전자책은 열람 전에만 환불됩니다.</p>',
+    '</main>',
+    '<footer><p>한결북스 · 서울 마포구 · 사업자등록번호 000-00-00000</p></footer>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  var MID = [
+    '<!doctype html>',
+    '<html lang="ko">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>출판사 소개 | 한결북스</title>',
+    '<meta name="description" content="한결북스는 2011년에 문을 연 출판사입니다. 청소년 교양서와 인문서를 만들고, 40종을 펴냈습니다. 원고 투고와 제작 문의를 받습니다.">',
+    '<meta property="og:title" content="한결북스 — 청소년 교양서를 만드는 출판사">',
+    '<meta property="og:description" content="2011년부터 청소년 교양서와 인문서를 만들어 왔습니다.">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"한결북스"}<\/script>',
+    '</head>',
+    '<body>',
+    '<h1>한결북스</h1>',
+    '<p>한결북스는 2011년에 문을 연 출판사입니다. 청소년 교양서와 인문서를 냅니다. 지금까지 40종을 펴냈고, 그중 절반이 세계사와 철학입니다. 책을 고를 때 가장 중요하게 보는 것은 "끝까지 읽히는가"입니다.</p>',
+    '<p>좋은 내용도 끝까지 읽히지 않으면 독자에게 남지 않습니다. 그래서 원고를 받으면 편집자가 먼저 두 번 읽고, 멈추는 지점을 표시합니다. 그 지점을 저자와 함께 고치는 일이 편집의 절반입니다.</p>',
+    '<h2>하는 일</h2>',
+    '<p>기획부터 편집, 디자인, 인쇄까지 직접 맡습니다. 전자책 제작과 유통도 함께 합니다. 종이책을 낸 뒤 전자책으로 다시 만들 때, 지도나 도표를 다시 그리는 작업까지 포함합니다.</p>',
+    '<p>강의와 원고를 쓰는 분들이 책을 내고 싶다고 연락을 주시면, 먼저 원고를 읽고 의견을 드립니다. 책으로 내는 것이 맞지 않으면 그렇게 말씀드립니다. 그 편이 서로에게 낫습니다.</p>',
+    '<p>책을 낼 때는 독자를 먼저 정합니다. 중학생인지, 학부모인지, 교사인지에 따라 같은 내용도 쓰는 방식이 달라집니다. 정하지 않고 쓰면 누구에게도 맞지 않는 글이 됩니다.</p>',
+    '<p>디자인은 외부 디자이너 두 분과 함께 합니다. 표지 시안은 세 번 받고, 서점에서 멀리서도 알아볼 수 있는지를 기준으로 고릅니다. 인쇄는 파주와 안성의 인쇄소를 씁니다.</p>',
+    '<p>지난해에는 청소년 철학 시리즈를 시작했습니다. 3권까지 나왔고 내년에 4권이 나옵니다. 세계사 시리즈는 2권을 준비하고 있습니다.</p>',
+    '<h2>연락</h2>',
+    '<p>문의는 이메일로 받습니다. 원고 투고도 같은 주소로 보내 주세요. 답장은 보통 사흘 안에 드립니다. 출판사 주소는 서울 마포구이고, 방문 상담은 미리 약속을 잡아 주시면 됩니다.</p>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  var SHELL = [
+    '<!doctype html>',
+    '<html lang="ko">',
+    '<head>',
+    '<meta charset="utf-8">',
+    '<title>한결북스</title>',
+    '<script src="/static/js/main.4f2a1c.js" defer><\/script>',
+    '</head>',
+    '<body>',
+    '<div id="root"></div>',
+    '<noscript>이 사이트를 보려면 자바스크립트를 켜 주세요.</noscript>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  return { good: GOOD, mid: MID, shell: SHELL };
+});
+</script>
+<script>
+/*!
+ * app.js — 화면 조작
+ * ---------------------------------------------------------------
+ * 진단 로직은 analyzer.js에 있습니다. 이 파일은 입력·결과 표시만 맡습니다.
+ */
+(function () {
+  'use strict';
+
+  /* ▼▼ 여기만 바꾸면 됩니다 — 크몽 상품 주소 ▼▼ */
+  var CONFIG = {
+    KMONG_URL: 'https://kmong.com/gig/890632',
+    // 상품이 내려가거나 주소가 바뀌면 위 값을 바꾸세요.
+    KMONG_SEARCH: 'https://kmong.com/search?keyword=AI%20%EA%B2%80%EC%83%89%20GEO%20%EC%A7%84%EB%8B%A8'
+  };
+
+  var A = window.GeoAnalyzer;
+  if (!A) return;
+
+  var state = {
+    mode: 'url',
+    html: '',
+    pageUrl: '',
+    industry: 'book',
+    crawl: { robots: 'unknown', sitemap: 'unknown', llms: 'unknown' },
+    answers: {},
+    result: null
+  };
+
+  var $ = function (sel) { return document.querySelector(sel); };
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function setStatus(msg, kind) {
+    var el = $('#panel-status');
+    el.textContent = msg || '';
+    el.className = 'panel-foot' + (kind ? ' is-' + kind : '');
+  }
+
+  /* ---------------------------------------------------------------
+   * 탭
+   * ------------------------------------------------------------- */
+  function switchTab(mode) {
+    state.mode = mode;
+    $$('.tab')[0] && $$('.tab').forEach(function (btn) {
+      var on = btn.dataset.mode === mode;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['url', 'html', 'check'].forEach(function (m) {
+      var panel = document.getElementById('tab-' + m);
+      if (panel) panel.hidden = m !== mode;
+    });
+    setStatus('');
+  }
+
+  /* ---------------------------------------------------------------
+   * 1분 체크리스트 그리기
+   * ------------------------------------------------------------- */
+  function renderChecklist() {
+    var box = $('#checklist');
+    box.innerHTML = A.CHECKLIST.map(function (c, i) {
+      var v = state.answers[c.id] || 'unknown';
+      return '<div class="check-row">' +
+        '<p class="check-q"><span class="num">' + String(i + 1).padStart(2, '0') + '</span>' + esc(c.q) + '</p>' +
+        '<div class="seg" role="group" aria-label="' + esc(c.q) + '">' +
+          segBtn(c.id, 'yes', '예', v) +
+          segBtn(c.id, 'no', '아니오', v) +
+          segBtn(c.id, 'unknown', '모름', v) +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function segBtn(qid, value, label, current) {
+    return '<button type="button" data-q="' + qid + '" data-v="' + value + '" aria-pressed="' + (current === value ? 'true' : 'false') + '">' + label + '</button>';
+  }
+
+  document.addEventListener('click', function (e) {
+    var qb = e.target.closest('.seg button[data-q]');
+    if (qb) {
+      state.answers[qb.dataset.q] = qb.dataset.v;
+      var group = qb.parentElement;
+      Array.prototype.forEach.call(group.children, function (b) {
+        b.setAttribute('aria-pressed', b === qb ? 'true' : 'false');
+      });
+      return;
+    }
+    var copyBtn = e.target.closest('.copy');
+    if (copyBtn) {
+      var code = copyBtn.parentElement.querySelector('pre');
+      copyText(code ? code.textContent : '').then(function () {
+        copyBtn.textContent = '복사됨';
+        setTimeout(function () { copyBtn.textContent = '복사'; }, 1400);
+      });
+      return;
+    }
+    var openBtn = e.target.closest('[data-open]');
+    if (openBtn) {
+      var det = document.getElementById('item-' + openBtn.dataset.open);
+      if (det) {
+        det.open = true;
+        det.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      return;
+    }
+    var quick = e.target.closest('[data-crawl]');
+    if (quick) {
+      state.crawl[quick.dataset.crawl] = quick.dataset.v;
+      if (state.mode === 'checklist') {
+        // 체크리스트 12번 문항과 연동
+        state.answers['q12'] = (state.crawl.robots === 'yes' && state.crawl.sitemap === 'yes' && state.crawl.llms === 'yes') ? 'yes' : 'no';
+        renderChecklist();
+        runChecklist(true);
+      } else {
+        runHtml(true);
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------------
+   * 입력 수집
+   * ------------------------------------------------------------- */
+  function currentIndustry() {
+    var v = $('#industry').value;
+    return A.INDUSTRIES[v] ? v : 'content';
+  }
+
+  function normalizeUrl(raw) {
+    var v = String(raw || '').trim();
+    if (!v) return null;
+    if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    try {
+      var u = new URL(v);
+      if (!/^https?:$/.test(u.protocol)) return null;
+      if (!u.hostname.includes('.')) return null;
+      return u.toString();
+    } catch (e) { return null; }
+  }
+
+  /* ---------------------------------------------------------------
+   * 주소 모드 — 브라우저가 직접 가져오기
+   * ------------------------------------------------------------- */
+  function proxyTemplate() {
+    return ($('#proxy-input') && $('#proxy-input').value.trim()) || '';
+  }
+
+  function fetchTarget(url) {
+    var tpl = proxyTemplate();
+    if (tpl) return tpl.indexOf('{url}') !== -1 ? tpl.replace('{url}', encodeURIComponent(url)) : tpl + encodeURIComponent(url);
+    return url;
+  }
+
+  function timeoutFetch(url, ms) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms || 12000);
+    return fetch(url, { signal: ctrl ? ctrl.signal : undefined, redirect: 'follow', credentials: 'omit', headers: { 'Accept': 'text/html,text/plain,*/*' } })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  function runUrl() {
+    var url = normalizeUrl($('#url-input').value);
+    if (!url) {
+      setStatus('주소 형식을 확인해 주세요. 예: https://example.com/books/123', 'error');
+      return;
+    }
+    $('#url-run').disabled = true;
+    setStatus('페이지를 가져오는 중입니다…', 'busy');
+    timeoutFetch(fetchTarget(url), 15000).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (text) {
+      if (!text || text.length < 120) throw new Error('응답이 너무 짧습니다');
+      state.html = text;
+      state.pageUrl = url;
+      $('#html-input').value = text.length > 60000 ? text.slice(0, 60000) : text;
+      setStatus('가져왔습니다. robots.txt · sitemap.xml · llms.txt도 확인하는 중…', 'busy');
+      return probeFiles(url).then(function (crawl) {
+        state.crawl = crawl;
+        runHtmlAnalysis({ html: state.html, pageUrl: url, crawlFiles: crawl });
+        setStatus('');
+        $('#url-run').disabled = false;
+      });
+    }).catch(function (err) {
+      $('#url-run').disabled = false;
+      showFetchGuide(url, err);
+    });
+  }
+
+  /* robots.txt · sitemap.xml · llms.txt 자동 확인 (가져오기에 성공했을 때만) */
+  function probeFiles(url) {
+    var origin;
+    try { origin = new URL(url).origin; } catch (e) { return Promise.resolve(state.crawl); }
+    var targets = [
+      { key: 'robots', path: '/robots.txt', ok: function (t) { return /user-agent|sitemap/i.test(t) && !/<html/i.test(t.slice(0, 400)); } },
+      { key: 'sitemap', path: '/sitemap.xml', ok: function (t) { return /<(urlset|sitemapindex)/i.test(t); } },
+      { key: 'llms', path: '/llms.txt', ok: function (t) { return t.trim().length > 0 && !/<html/i.test(t.slice(0, 400)); } }
+    ];
+    return Promise.all(targets.map(function (t) {
+      var target = origin + t.path;
+      return timeoutFetch(fetchTarget(target), 6000).then(function (res) {
+        if (!res.ok) return { key: t.key, state: 'no' };
+        return res.text().then(function (txt) {
+          return { key: t.key, state: t.ok(txt) ? 'yes' : 'no' };
+        });
+      }).catch(function () { return { key: t.key, state: 'unknown' }; });
+    })).then(function (rows) {
+      var out = {};
+      rows.forEach(function (r) { out[r.key] = r.state; });
+      return out;
+    });
+  }
+
+  function showFetchGuide(url, err) {
+    var box = $('#result');
+    var msg = String((err && err.message) || '알 수 없는 오류');
+    var isCors = /Failed to fetch|NetworkError|Load failed|aborted|The operation was aborted/i.test(msg) || (err && err.name === 'TypeError');
+    setStatus('');
+    $('#result-section').hidden = false;
+    box.innerHTML =
+      '<div class="result">' +
+        '<div class="notice">' +
+          '<h3>이 사이트는 다른 곳에서 HTML을 읽도록 열어 두지 않았습니다</h3>' +
+          '<p>브라우저 보안 규칙(CORS) 때문입니다. 대부분의 사이트가 그렇고, 사이트 잘못은 아닙니다. 세 가지 방법 중 하나로 3분이면 진단됩니다.</p>' +
+          '<ol>' +
+            '<li><strong>페이지 소스 복사</strong> — 진단할 페이지에서 <kbd>Ctrl</kbd>+<kbd>U</kbd>(맥 <kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>) → <kbd>Ctrl</kbd>+<kbd>A</kbd> → <kbd>Ctrl</kbd>+<kbd>C</kbd> → 위 <strong>HTML 붙여넣기</strong> 탭에 붙여넣기</li>' +
+            '<li><strong>1분 체크리스트</strong> — 소스 열기가 어려우면 열두 문항에 답하기</li>' +
+            '<li>같은 서버에 이 도구를 올렸다면 그 사이트는 주소만으로 진단됩니다</li>' +
+          '</ol>' +
+          '<p class="micro">받은 응답: ' + esc(msg) + (isCors ? ' — 브라우저가 응답을 읽지 못하게 막았습니다.' : '') + '</p>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-goto="html">HTML 붙여넣기로 이동</button> ' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-goto="check">체크리스트로 이동</button>' +
+        '</div>' +
+      '</div>';
+    box.querySelectorAll('[data-goto]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        switchTab(b.dataset.goto);
+        $('#input-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    $('#result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ---------------------------------------------------------------
+   * HTML 모드
+   * ------------------------------------------------------------- */
+  function runHtml(silent) {
+    var html = $('#html-input').value;
+    var trimmed = String(html || '').trim();
+
+    // 주소만 붙여넣은 경우: 주소 모드로 넘깁니다.
+    if (trimmed && trimmed.indexOf('<') === -1 && /^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(trimmed)) {
+      $('#url-input').value = trimmed;
+      switchTab('url');
+      setStatus('주소만 붙여넣으셨네요. 주소로 진단해 봅니다.', 'busy');
+      runUrl();
+      return;
+    }
+    if (!trimmed || trimmed.length < 40) {
+      setStatus('페이지 소스를 붙여넣어 주세요. 너무 짧으면 진단할 수 없습니다.', 'error');
+      return;
+    }
+    var url = normalizeUrl($('#url-input').value) || '';
+    state.html = html;
+    state.pageUrl = url || state.pageUrl;
+    runHtmlAnalysis({ html: html, pageUrl: state.pageUrl, crawlFiles: state.crawl });
+    if (!silent) setStatus('');
+  }
+
+  function runHtmlAnalysis(opts) {
+    var r = A.analyzeHtml({
+      html: opts.html,
+      pageUrl: opts.pageUrl || '',
+      industry: currentIndustry(),
+      crawlFiles: opts.crawlFiles || state.crawl
+    });
+    state.result = r;
+    render(r);
+  }
+
+  function runChecklist(keepScroll) {
+    var answered = Object.keys(state.answers).filter(function (k) { return state.answers[k] !== 'unknown'; }).length;
+    var r = A.analyzeChecklist({
+      answers: state.answers,
+      industry: currentIndustry(),
+      pageUrl: normalizeUrl($('#url-input').value) || ''
+    });
+    state.result = r;
+    render(r);
+    if (answered === 0) {
+      setStatus('아직 답한 문항이 없습니다. 모르는 항목은 "모름"으로 두어도 됩니다.', 'error');
+    } else if (answered < 6) {
+      setStatus(answered + '문항만 답했습니다. 나머지는 "모름"으로 계산됩니다.', '');
+    } else {
+      setStatus('');
+    }
+  }
+
+  /* ---------------------------------------------------------------
+   * 결과 그리기
+   * ------------------------------------------------------------- */
+  function statusLabel(st) {
+    return st === 'pass' ? '통과' : st === 'warn' ? '보완' : st === 'fail' ? '결함' : '미확인';
+  }
+
+  function gaugeColor(score) {
+    if (score >= 75) return 'var(--ink)';
+    if (score >= 60) return 'var(--warn)';
+    return 'var(--bad)';
+  }
+
+  function render(r) {
+    var box = $('#result');
+    var circ = 2 * Math.PI * 52;
+    var offset = circ * (1 - Math.max(0, Math.min(100, r.score)) / 100);
+
+    var modeLine = r.mode === 'checklist' ? '1분 체크리스트 응답 기준' : 'HTML 소스 분석 기준';
+    var metaBits = [modeLine, '업종: ' + r.industryLabel];
+    if (r.pageUrl) metaBits.push('대상: ' + r.pageUrl);
+    if (r.textLength !== null && r.textLength !== undefined) metaBits.push('읽은 본문: ' + r.textLength.toLocaleString('ko-KR') + '자');
+
+    var html = '';
+    html += '<div class="result">';
+
+    /* 점수 */
+    html += '<div class="score-card">' +
+      '<div class="gauge">' +
+        '<svg viewBox="0 0 120 120" role="img" aria-label="100점 만점에 ' + r.score + '점">' +
+          '<circle class="track" cx="60" cy="60" r="52"></circle>' +
+          '<circle class="value" cx="60" cy="60" r="52" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + circ.toFixed(1) + '" data-offset="' + offset.toFixed(1) + '" style="stroke:' + gaugeColor(r.score) + '"></circle>' +
+        '</svg>' +
+        '<div class="gauge-num"><strong>' + r.score + '</strong><span>/ 100</span></div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="score-head">' +
+          '<span class="grade-badge">' + r.grade + '</span>' +
+          '<h2 class="score-title">' + esc(r.gradeLabel) + '</h2>' +
+        '</div>' +
+        '<p class="score-verdict">' + esc(r.verdict) + '</p>' +
+        '<p class="score-meta">' + esc(metaBits.join(' · ')) + '</p>' +
+        '<div class="score-actions">' +
+          '<button class="btn btn-ghost btn-sm" type="button" id="copy-summary">결과 텍스트 복사</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" id="print-result">PDF로 저장 / 인쇄</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+
+    /* 영역별 */
+    html += '<div class="section-label"><h2>영역별 점수</h2><span>합계 100점</span></div><div class="bars">';
+    r.categories.forEach(function (c) {
+      var pct = c.max ? Math.round((c.score / c.max) * 100) : 0;
+      html += '<div class="bar-row">' +
+        '<span>' + esc(c.label) + '</span>' +
+        '<span class="bar"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="num">' + c.score + '/' + c.max + '</span>' +
+      '</div>';
+    });
+    html += '</div>';
+
+    if (r.unknownPoints > 0) {
+      html += '<p class="micro">확인하지 못한 항목 ' + r.unknownCount + '개(' + r.unknownPoints + '점)는 0점으로 계산했습니다.' +
+        (r.unknownPoints >= 20 ? ' 점수가 실제보다 낮게 나옵니다. 아래에서 확인해 주세요.' : ' 확인하면 점수가 올라갑니다.') + '</p>';
+    }
+
+    /* Top 3 */
+    var allUnknown = r.top.length > 0 && r.top.every(function (i) { return i.unknown; });
+    html += '<div class="section-label"><h2>' + (allUnknown ? '먼저 확인할 세 가지' : '먼저 고칠 세 가지') + '</h2><span>' +
+      (allUnknown ? '아직 확인하지 못한 항목입니다' : '점수를 가장 많이 깎는 항목부터') + '</span></div>';
+    if (r.top.length === 0) {
+      html += '<p class="micro">감점 항목이 없습니다. 이 상태를 유지하면서 답할 콘텐츠를 늘리는 단계입니다.</p>';
+    } else {
+      html += '<div class="top3">';
+      r.top.forEach(function (item, i) {
+        html += '<article class="fix-card">' +
+          '<span class="rank">' + String(i + 1).padStart(2, '0') + '</span>' +
+          '<h3>' + esc(item.title) +
+            (item.unknown ? ' <span class="loss is-unknown">미확인</span>' : ' <span class="loss">-' + item.lost + '점</span>') +
+            (item.critical ? '<span class="tag-critical">치명</span>' : '') +
+          '</h3>' +
+          '<p>' + esc(item.detail || item.question) + '</p>' +
+          '<p class="micro">' + esc(item.why) + '</p>' +
+          '<p class="micro"><button class="link-btn" type="button" data-open="' + item.id + '">고치는 법 보기 →</button></p>' +
+        '</article>';
+      });
+      html += '</div>';
+    }
+
+    /* 항목별 */
+    html += '<div class="section-label"><h2>항목별 점검</h2><span>제목을 누르면 근거와 고치는 법이 열립니다</span></div>';
+    html += '<div class="items">';
+    r.items.forEach(function (item) {
+      html += '<details class="item" id="item-' + item.id + '">' +
+        '<summary>' +
+          '<span class="status ' + item.status + '">' + statusLabel(item.status) + '</span>' +
+          '<span class="item-title">' + esc(item.title) + '</span>' +
+          '<span class="item-score">' + item.earned + '/' + item.weight + '</span>' +
+        '</summary>' +
+        '<div class="item-body">' +
+          '<p class="detail">' + esc(item.detail) + '</p>' +
+          '<p class="why"><span class="label">왜 중요한가</span>' + esc(item.why) + '</p>' +
+          '<p class="fix"><span class="label">고치는 법</span>' + esc(item.fix) + '</p>' +
+          (item.snippet ? '<div class="code-block"><button class="copy" type="button">복사</button><pre>' + esc(item.snippet) + '</pre></div>' : '') +
+        '</div>' +
+      '</details>';
+    });
+    html += '</div>';
+
+    /* 직접 확인 */
+    var unknowns = r.items.filter(function (i) { return i.status === 'unknown'; });
+    if (unknowns.length) {
+      html += '<div class="unknown-box">' +
+        '<h3>직접 확인할 것 ' + unknowns.length + '개</h3>' +
+        '<p>브라우저에서는 다른 사이트의 파일을 읽을 수 없어 확인하지 못했습니다. 주소 끝에 붙여 열어 보세요.</p>';
+      unknowns.forEach(function (item) {
+        if (['robots', 'sitemap', 'llms'].indexOf(item.id) !== -1) {
+          var path = item.id === 'robots' ? '/robots.txt' : item.id === 'sitemap' ? '/sitemap.xml' : '/llms.txt';
+          html += '<div class="quick-row">' +
+            '<span><strong>' + esc(item.title) + '</strong> <span class="micro">' + esc(path) + ' · ' + item.weight + '점</span></span>' +
+            '<span class="seg" role="group" aria-label="' + esc(item.title) + '">' +
+              '<button type="button" data-crawl="' + item.id + '" data-v="yes" aria-pressed="' + (state.crawl[item.id] === 'yes') + '">있음</button>' +
+              '<button type="button" data-crawl="' + item.id + '" data-v="no" aria-pressed="' + (state.crawl[item.id] === 'no') + '">없음</button>' +
+            '</span>' +
+          '</div>';
+        } else {
+          html += '<div class="quick-row"><span><strong>' + esc(item.title) + '</strong> <span class="micro">' + item.weight + '점</span></span><span class="micro">체크리스트에서 답하기</span></div>';
+        }
+      });
+      html += '<p class="micro">위 버튼을 누르면 점수가 바로 다시 계산됩니다.</p></div>';
+    }
+
+    html += '<p class="micro" style="margin-top:22px">자가진단은 공개된 HTML 구조만 봅니다. 실제 챗GPT·퍼플렉시티 답변에 나오는지는 질문을 직접 던져 봐야 알 수 있습니다. <a href="#cta-section">정밀 진단 안내 보기 →</a></p>';
+    html += '</div>';
+
+    box.innerHTML = html;
+    $('#result-section').hidden = false;
+    if (CONFIG.KMONG_URL) {
+      var cta = $('#kmong-cta');
+      if (cta) cta.href = CONFIG.KMONG_URL;
+    }
+
+    requestAnimationFrame(function () {
+      var circle = box.querySelector('.gauge .value');
+      if (circle) circle.style.strokeDashoffset = circle.dataset.offset;
+    });
+
+    var copyBtn = $('#copy-summary');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      copyText(A.toPlainText(r)).then(function () {
+        copyBtn.textContent = '복사했습니다';
+        setTimeout(function () { copyBtn.textContent = '결과 텍스트 복사'; }, 1600);
+      });
+    });
+    var printBtn = $('#print-result');
+    if (printBtn) printBtn.addEventListener('click', function () {
+      // 인쇄물에는 항목별 '고치는 법'까지 담기도록 모두 펼칩니다.
+      var closed = $$('.item').filter(function (d) { return !d.open; });
+      closed.forEach(function (d) { d.open = true; });
+      window.print();
+      setTimeout(function () { closed.forEach(function (d) { d.open = false; }); }, 600);
+    });
+
+    $('#result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Ctrl+P로 바로 인쇄해도 항목별 '고치는 법'까지 담기도록 합니다.
+  var reopenAfterPrint = [];
+  window.addEventListener('beforeprint', function () {
+    reopenAfterPrint = $$('.item').filter(function (d) { return !d.open; });
+    reopenAfterPrint.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () {
+    reopenAfterPrint.forEach(function (d) { d.open = false; });
+    reopenAfterPrint = [];
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) { /* 무시 */ }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------------------------------------------------------------
+   * 예시 HTML — assets/samples.js
+   * ------------------------------------------------------------- */
+  var SAMPLES = window.GEOSamples || { good: '', mid: '', shell: '' };
+
+  /* ---------------------------------------------------------------
+   * 이벤트 연결
+   * ------------------------------------------------------------- */
+  function init() {
+    $$('.tab').forEach(function (btn) {
+      btn.addEventListener('click', function () { switchTab(btn.dataset.mode); });
+    });
+
+    $('#industry').addEventListener('change', function () {
+      if (state.mode === 'checklist' && state.result) runChecklist(true);
+      else if (state.mode === 'html' && state.result) runHtml(true);
+    });
+
+    $('#url-run').addEventListener('click', runUrl);
+    $('#url-input').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runUrl(); }
+    });
+
+    $('#html-run').addEventListener('click', function () { runHtml(false); });
+
+    $('#check-run').addEventListener('click', function () { runChecklist(false); });
+
+    $$('[data-sample]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.dataset.sample;
+        $('#html-input').value = key === 'good' ? SAMPLES.good : key === 'mid' ? SAMPLES.mid : SAMPLES.shell;
+        $('#url-input').value = key === 'good' ? 'https://han-gyeol.kr/books/1024' : '';
+        setStatus('');
+        runHtml(false);
+      });
+    });
+
+    renderChecklist();
+    switchTab('url');
+
+    if (window.location.hash === '#check') switchTab('check');
+    if (window.location.hash === '#html') switchTab('html');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
