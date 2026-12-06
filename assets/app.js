@@ -112,6 +112,8 @@
     var quick = e.target.closest('[data-crawl]');
     if (quick) {
       state.crawl[quick.dataset.crawl] = quick.dataset.v;
+      // 손으로 고른 값이므로 자동 확인 때 적어 둔 경로는 지웁니다.
+      delete state.crawlPaths[quick.dataset.crawl];
       if (state.mode === 'checklist') {
         // 체크리스트 12번 문항과 연동
         state.answers['q12'] = (state.crawl.robots === 'yes' && state.crawl.sitemap === 'yes' && state.crawl.llms === 'yes') ? 'yes' : 'no';
@@ -170,6 +172,7 @@
       return;
     }
     $('#url-run').disabled = true;
+    state.crawlPaths = {};
     setStatus('페이지를 가져오는 중입니다…', 'busy');
     timeoutFetch(fetchTarget(url), 15000).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
