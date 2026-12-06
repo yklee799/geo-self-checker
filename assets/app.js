@@ -208,7 +208,7 @@
       { key: 'llms', path: '/llms.txt', ok: function (t) { return t.trim().length > 0 && !/<html/i.test(t.slice(0, 400)); } }
     ];
     function probeOne(t, prefix) {
-      var target = origin + prefix + t.path;
+      var target = origin + prefix + t.path.replace(/^\//, '');
       return timeoutFetch(fetchTarget(target), 6000).then(function (res) {
         if (!res.ok) return 'no';
         return res.text().then(function (txt) { return t.ok(txt) ? 'yes' : 'no'; });
