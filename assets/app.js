@@ -22,6 +22,7 @@
     pageUrl: '',
     industry: 'book',
     crawl: { robots: 'unknown', sitemap: 'unknown', llms: 'unknown' },
+    crawlPaths: {},
     answers: {},
     result: null
   };
@@ -191,26 +192,43 @@
     });
   }
 
-  /* robots.txt · sitemap.xml · llms.txt 자동 확인 (가져오기에 성공했을 때만) */
+  /* robots.txt · sitemap.xml · llms.txt 자동 확인 (가져오기에 성공했을 때만)
+   * 도메인 루트부터 보고, 없으면 페이지가 놓인 경로(예: /geo-self-checker/)도 봅니다.
+   * GitHub Pages 프로젝트 사이트나 카페24 하위 폴더처럼 사이트를 경로 아래에 두는 경우가 흔합니다. */
   function probeFiles(url) {
-    var origin;
-    try { origin = new URL(url).origin; } catch (e) { return Promise.resolve(state.crawl); }
+    var origin, base = '';
+    try {
+      var u = new URL(url);
+      origin = u.origin;
+      if (/\/$/.test(u.pathname) && u.pathname !== '/') base = u.pathname;
+    } catch (e) { return Promise.resolve(state.crawl); }
     var targets = [
       { key: 'robots', path: '/robots.txt', ok: function (t) { return /user-agent|sitemap/i.test(t) && !/<html/i.test(t.slice(0, 400)); } },
       { key: 'sitemap', path: '/sitemap.xml', ok: function (t) { return /<(urlset|sitemapindex)/i.test(t); } },
       { key: 'llms', path: '/llms.txt', ok: function (t) { return t.trim().length > 0 && !/<html/i.test(t.slice(0, 400)); } }
     ];
-    return Promise.all(targets.map(function (t) {
-      var target = origin + t.path;
+    function probeOne(t, prefix) {
+      var target = origin + prefix + t.path;
       return timeoutFetch(fetchTarget(target), 6000).then(function (res) {
-        if (!res.ok) return { key: t.key, state: 'no' };
-        return res.text().then(function (txt) {
-          return { key: t.key, state: t.ok(txt) ? 'yes' : 'no' };
+        if (!res.ok) return 'no';
+        return res.text().then(function (txt) { return t.ok(txt) ? 'yes' : 'no'; });
+      }).catch(function () { return 'unknown'; });
+    }
+    return Promise.all(targets.map(function (t) {
+      return probeOne(t, '').then(function (rootState) {
+        if (rootState === 'yes' || !base) return { key: t.key, state: rootState };
+        return probeOne(t, base).then(function (baseState) {
+          if (baseState === 'yes') return { key: t.key, state: 'yes', found: base + t.path };
+          return { key: t.key, state: rootState === 'unknown' && baseState === 'unknown' ? 'unknown' : 'no' };
         });
-      }).catch(function () { return { key: t.key, state: 'unknown' }; });
+      });
     })).then(function (rows) {
       var out = {};
-      rows.forEach(function (r) { out[r.key] = r.state; });
+      state.crawlPaths = {};
+      rows.forEach(function (r) {
+        out[r.key] = r.state;
+        if (r.found) state.crawlPaths[r.key] = r.found;
+      });
       return out;
     });
   }
@@ -277,6 +295,14 @@
       pageUrl: opts.pageUrl || '',
       industry: currentIndustry(),
       crawlFiles: opts.crawlFiles || state.crawl
+    });
+    // 도메인 루트가 아니라 페이지 경로에서 찾은 파일은 그 경로를 함께 적습니다.
+    [r.items, r.top].forEach(function (list) {
+      (list || []).forEach(function (it) {
+        if (it.status === 'pass' && state.crawlPaths[it.id]) {
+          it.detail = it.detail.replace(/\s*—\s*직접 확인했습니다\.?\s*$/, '') + ' — ' + state.crawlPaths[it.id] + '에서 확인했습니다.';
+        }
+      });
     });
     state.result = r;
     render(r);
