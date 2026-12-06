@@ -208,7 +208,7 @@
       { key: 'llms', path: '/llms.txt', ok: function (t) { return t.trim().length > 0 && !/<html/i.test(t.slice(0, 400)); } }
     ];
     function probeOne(t, prefix) {
-      var target = origin + prefix + t.path.replace(/^\//, '');
+      var target = prefix ? origin + prefix + t.path.replace(/^\//, '') : origin + t.path;
       return timeoutFetch(fetchTarget(target), 6000).then(function (res) {
         if (!res.ok) return 'no';
         return res.text().then(function (txt) { return t.ok(txt) ? 'yes' : 'no'; });
@@ -218,7 +218,7 @@
       return probeOne(t, '').then(function (rootState) {
         if (rootState === 'yes' || !base) return { key: t.key, state: rootState };
         return probeOne(t, base).then(function (baseState) {
-          if (baseState === 'yes') return { key: t.key, state: 'yes', found: base + t.path };
+          if (baseState === 'yes') return { key: t.key, state: 'yes', found: base + t.path.replace(/^\//, '') };
           return { key: t.key, state: rootState === 'unknown' && baseState === 'unknown' ? 'unknown' : 'no' };
         });
       });
